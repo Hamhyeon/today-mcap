@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>오늘의 시총 · 앱인토스(.ait)</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'sans-serif'],
+          },
+          colors: {
+            tds: {
+              bg: '#F2F4F6',
+              card: '#FFFFFF',
+              text: '#191F28',
+              sub: '#4E5968',
+              muted: '#8B95A1',
+              blue: '#3182F6',
+              blueSoft: '#E8F3FF',
+              red: '#F04452',
+              redSoft: '#FFEBEE',
+              border: '#E5E8EB',
+              chip: '#F2F4F6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background-color: #E5E8EB;
+      color: #191F28;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    @media (max-width: 480px) {
+      html, body { background-color: #F2F4F6; }
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 바텀시트 애니메이션 */
+    .sheet-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet-panel {
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+
+    /* 토스트 애니메이션 */
+    .tds-toast {
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tds-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* 기업 로고 원형 아바타 & 폴백 배지 */
+    .logo-avatar {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1px solid #E5E8EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .logo-avatar.lg {
+      width: 48px;
+      height: 48px;
+    }
+    .logo-avatar img {
+      position: relative;
+      z-index: 2;
+      width: 72%;
+      height: 72%;
+      object-fit: contain;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .logo-avatar img.loaded {
+      opacity: 1;
+    }
+    .logo-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      user-select: none;
+    }
+    .logo-avatar.lg .logo-fallback {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-6">
+
+  <!-- 420px 데스크톱 모바일 프레임 / 모바일 풀스크린 -->
+  <div id="app-frame" class="relative w-full sm:max-w-[420px] min-h-screen sm:min-h-[820px] sm:h-[88vh] sm:max-h-[890px] bg-tds-bg sm:rounded-[28px] sm:shadow-[0_20px_56px_rgba(25,31,40,0.16)] flex flex-col overflow-hidden">
+
+    <!-- 상단 고정 앱인토스 전용 내비게이션 바 -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 h-[54px] flex items-center justify-between border-b border-tds-border/60 shrink-0">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-[9px] bg-tds-blue flex items-center justify-center shadow-[0_2px_8px_rgba(49,130,246,0.28)]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-8"></path>
+            <path d="M17 7h4v4"></path>
+          </svg>
+        </div>
+        <h1 class="text-[18px] font-bold tracking-tight text-tds-text">오늘의 시총</h1>
+      </div>
+
+      <!-- 앱인토스 캡슐 컨트롤 (⋯ | ✕) -->
+      <div class="flex items-center bg-tds-bg rounded-full px-1 py-0.5 border border-tds-border/70">
+        <button id="btn-more" aria-label="더보기" class="w-8 h-7 rounded-full flex items-center justify-center text-tds-text active:bg-black/5 transition">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="5" cy="12" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="19" cy="12" r="2"></circle>
+          </svg>
+        </button>
+        <div class="w-[1px] h-3.5 bg-tds-border"></div>
+        <button id="btn-close" aria-label="닫기" class="w-8 h-7 rounded-full flex items-center justify-center text-tds-text active:bg-black/5 transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 스크롤 영역 -->
+    <main id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar pb-10">
+
+      <!-- 세그먼트 탭 바 -->
+      <div class="px-4 pt-3.5 pb-2.5 bg-white border-b border-tds-border/50">
+        <div class="bg-tds-bg p-1 rounded-[14px] grid grid-cols-2 relative">
+          <div id="tab-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-white rounded-[11px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform duration-200 ease-out"></div>
+          <button id="tab-kr" class="relative z-10 py-2.5 text-[14.5px] font-bold text-tds-text rounded-[11px] transition-colors">한국 시총 TOP 100</button>
+          <button id="tab-global" class="relative z-10 py-2.5 text-[14.5px] font-semibold text-tds-sub rounded-[11px] transition-colors">전세계 시총 TOP 100</button>
+        </div>
+      </div>
+
+      <!-- 지수 카드 영역 (한국: 코스피/코스닥 2열 | 전세계: S&P500/나스닥/다우 3열) -->
+      <section id="index-cards-section" class="px-4 pt-3.5 pb-1">
+        <!-- JS 렌더링 -->
+      </section>
+
+      <!-- 검색 & 필터 카드 -->
+      <section class="px-4 pt-3 pb-2">
+        <div class="bg-white rounded-[20px] p-3.5 shadow-[0_2px_12px_rgba(25,31,40,0.04)] space-y-3">
+          <!-- 실시간 검색창 + 전세계 통화 전환 -->
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="종목명, 티커, 섹터 검색"
+                class="w-full bg-tds-bg text-[14px] text-tds-text placeholder-tds-muted pl-9 pr-8 py-2.5 rounded-[13px] focus:outline-none focus:ring-2 focus:ring-tds-blue/30 transition"
+              />
+              <button id="btn-clear-search" aria-label="검색어 지우기" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-tds-muted/25 text-tds-sub text-[11px] flex items-center justify-center active:opacity-70">
+                ✕
+              </button>
+            </div>
+
+            <!-- 전세계 탭 전용 통화 전환 토글 ($ 달러 ↔ ₩ 원화) -->
+            <button id="btn-currency-toggle" class="hidden shrink-0 px-3 py-2.5 rounded-[13px] bg-tds-blueSoft text-tds-blue text-[13px] font-bold active:scale-95 transition tabular-nums">
+              $ 달러
+            </button>
+          </div>
+
+          <!-- 가로 스크롤 필터 칩 (전체, ★ 관심종목, 🇰🇷 한국 기업, 섹터별) -->
+          <div id="filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 순위 리스트 카드 -->
+      <section class="px-4 pt-2">
+        <div class="bg-white rounded-[22px] shadow-[0_2px_12px_rgba(25,31,40,0.04)] overflow-hidden">
+          <div class="px-4 pt-3.5 pb-2 flex items-center justify-between border-b border-tds-border/50">
+            <span id="list-header-title" class="text-[13.5px] font-bold text-tds-text">시가총액 순위</span>
+            <span id="list-count-badge" class="text-[12px] font-semibold text-tds-muted tabular-nums">100종목</span>
+          </div>
+          <div id="ranking-list" class="divide-y divide-tds-border/50">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 하단 안내 -->
+      <footer class="px-6 pt-5 pb-4 text-center text-[11.5px] text-tds-muted leading-relaxed">
+        제공되는 시가총액 정보는 참고용이며 투자 권유가 아닙니다.
+      </footer>
+    </main>
+
+    <!-- 맨 위로(↑) 플로팅 버튼 -->
+    <button
+      id="btn-scroll-top"
+      aria-label="맨 위로 이동"
+      class="hidden fixed sm:absolute bottom-5 right-4 z-30 w-11 h-11 rounded-full bg-white text-tds-text border border-tds-border shadow-[0_6px_20px_rgba(25,31,40,0.14)] flex items-center justify-center active:scale-95 transition"
+    >
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5M5 12l7-7 7 7"></path>
+      </svg>
+    </button>
+
+    <!-- 종목 상세 TDS 바텀시트 -->
+    <div id="detail-sheet-backdrop" class="sheet-backdrop fixed sm:absolute inset-0 z-40 bg-black/45 flex items-end justify-center">
+      <div id="detail-sheet-panel" class="sheet-panel w-full bg-white rounded-t-[26px] px-5 pt-3 pb-7 max-h-[86%] overflow-y-auto no-scrollbar shadow-[0_-10px_40px_rgba(0,0,0,0.18)]">
+        <!-- 드래그 핸들 -->
+        <div class="w-10 h-1 bg-tds-border rounded-full mx-auto mb-4"></div>
+        <div id="detail-sheet-content">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 더보기 메뉴 바텀시트 -->
+    <div id="more-sheet-backdrop" class="sheet-backdrop fixed sm:absolute inset-0 z-40 bg-black/45 flex items-end justify-center">
+      <div class="sheet-panel w-full bg-white rounded-t-[24px] px-5 pt-3 pb-7 shadow-[0_-10px_40px_rgba(0,0,0,0.18)]">
+        <div class="w-10 h-1 bg-tds-border rounded-full mx-auto mb-4"></div>
+        <h3 class="text-[17px] font-bold text-tds-text mb-3">오늘의 시총</h3>
+        <div class="space-y-1.5">
+          <button id="btn-more-fav" class="w-full flex items-center justify-between px-3.5 py-3 rounded-[14px] bg-tds-bg/70 active:bg-tds-bg text-[14.5px] font-semibold text-tds-text">
+            <span>★ 관심종목 모아보기</span>
+            <span id="more-fav-count" class="text-[13px] font-bold text-tds-blue tabular-nums">0개</span>
+          </button>
+          <button id="btn-more-share" class="w-full flex items-center justify-between px-3.5 py-3 rounded-[14px] bg-tds-bg/70 active:bg-tds-bg text-[14.5px] font-semibold text-tds-text">
+            <span>미니앱 딥링크 복사</span>
+            <span class="text-[12px] text-tds-muted">intoss://mcap</span>
+          </button>
+        </div>
+        <button id="btn-more-close" class="mt-4 w-full py-3 rounded-[14px] bg-tds-bg text-[15px] font-bold text-tds-sub active:opacity-80">
+          닫기
+        </button>
+      </div>
+    </div>
+
+    <!-- TDS 토스트 알림 -->
+    <div id="tds-toast" class="tds-toast fixed sm:absolute bottom-7 left-1/2 z-50 bg-[#191F28]/92 text-white text-[13px] font-medium px-4 py-2.5 rounded-[14px] shadow-[0_8px_24px_rgba(0,0,0,0.22)] whitespace-nowrap"></div>
+
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. 상수 및 지수 데이터 (한국: 코스피·코스닥 / 전세계: S&P 500·나스닥·다우)
+     * ============================================================================
+     */
+    let USD_TO_KRW_RATE = 1345.54; // 원격 snapshot.json의 최신 환율로 자동 갱신됨
+    const FAV_STORAGE_KEY = 'ait_mcap_favorites_v2';
+
+    /**
+     * GitHub Pages 또는 Raw URL 설정
+     * - GitHub 저장소를 만든 뒤 아래 YOUR_GITHUB_ID / YOUR_REPO 부분을 본인 계정으로 바꾸세요.
+     * - index.html과 같은 경로에 snapshot.json을 같이 올린 경우에는 수정 없이도 './snapshot.json'으로 동작합니다.
+     */
+    const REMOTE_SNAPSHOT_URL = 'https://YOUR_GITHUB_ID.github.io/YOUR_REPO/snapshot.json';
+
+    const MARKET_INDICES = {
+// ... existing code ... -->
+    /**
+     * ============================================================================
+     * 4. 백그라운드 하루 1회 자동 갱신 엔진 (UI 노출 없이 조용히 동작)
+     *    - KST 기준 날짜 키('ait_mcap_daily_snapshot_YYYY-MM-DD')로 localStorage 캐싱
+     *    - GitHub Actions가 하루 1회 갱신하는 정적 snapshot.json 자동 로드 (서버 비용 0원)
+     *    - 오프라인 시 내장 스냅샷으로 즉시 렌더링, 온라인 복구 시 조용히 최신화
+     *    - 다음 KST 자정(00:00:00) 자동 타이머 예약
+     * ============================================================================
+     */
+    const DailyMarketSyncEngine = (() => {
+      const CACHE_PREFIX = 'ait_mcap_daily_snapshot_';
+      let midnightTimerId = null;
+
+      function getSnapshotUrls(dateKey) {
+        const urls = [];
+        // 1순위: 사용자가 설정한 GitHub Pages / CDN URL
+        if (REMOTE_SNAPSHOT_URL && !REMOTE_SNAPSHOT_URL.includes('YOUR_GITHUB_ID')) {
+          urls.push(`${REMOTE_SNAPSHOT_URL}?v=${encodeURIComponent(dateKey)}`);
+        }
+        // 2순위: 같은 호스트에 함께 배포된 snapshot.json
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          urls.push(`./snapshot.json?v=${encodeURIComponent(dateKey)}`);
+        }
+        return urls;
+      }
+
+      function getKstDateKey(date = new Date()) {
+        const kstMs = date.getTime() + (9 * 60 * 60 * 1000);
+        const kst = new Date(kstMs);
+        const y = kst.getUTCFullYear();
+        const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(kst.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getMsUntilNextKstMidnight() {
+        const now = new Date();
+        const kstMs = now.getTime() + (9 * 60 * 60 * 1000);
+        const kst = new Date(kstMs);
+        const nextMidnightUtc = Date.UTC(
+          kst.getUTCFullYear(),
+          kst.getUTCMonth(),
+          kst.getUTCDate() + 1,
+          0, 0, 1
+        ) - (9 * 60 * 60 * 1000);
+        return Math.max(1000, nextMidnightUtc - now.getTime());
+      }
+
+      function buildLocalFallbackSnapshot(dateKey) {
+        const kr = RAW_KR_TOP_100.map(([name, code, market, sector, mcapEok, change], idx) => ({
+          id: `KR_${code}`,
+          rank: idx + 1,
+          name,
+          ticker: code,
+          market,
+          sector,
+          mcapEok,
+          change
+        }));
+
+        const global = RAW_GLOBAL_TOP_100.map(([name, ticker, flag, country, sector, mcapB, change], idx) => ({
+          id: `GL_${ticker}`,
+          rank: idx + 1,
+          name,
+          ticker,
+          flag,
+          country,
+          sector,
+          mcapB,
+          change
+        }));
+
+        return {
+          dateKey,
+          source: 'fallback',
+          usdToKrw: USD_TO_KRW_RATE,
+          indices: MARKET_INDICES,
+          kr,
+          global
+        };
+      }
+
+      async function fetchRemoteSnapshot(dateKey) {
+        const urls = getSnapshotUrls(dateKey);
+        for (const url of urls) {
+          try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 4000);
+            const res = await fetch(url, {
+              method: 'GET',
+              headers: { 'Accept': 'application/json' },
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+
+            if (res.ok) {
+              const payload = await res.json();
+              if (
+                payload &&
+                Array.isArray(payload.kr) && payload.kr.length > 0 &&
+                Array.isArray(payload.global) && payload.global.length > 0
+              ) {
+                return {
+                  dateKey,
+                  source: 'remote',
+                  usdToKrw: Number(payload.usdToKrw) || USD_TO_KRW_RATE,
+                  indices: payload.indices || MARKET_INDICES,
+                  kr: payload.kr,
+                  global: payload.global
+                };
+              }
+            }
+          } catch (_) {
+            // 다음 후보 URL 시도
+          }
+        }
+        return null;
+      }
+
+      function cleanupOldCache(currentKey) {
+        try {
+          for (let i = localStorage.length - 1; i >= 0; i--) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(CACHE_PREFIX) && k !== currentKey) {
+              localStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function applyAndCache(cacheKey, snapshot, onUpdated) {
+        if (snapshot.usdToKrw && Number.isFinite(snapshot.usdToKrw)) {
+          USD_TO_KRW_RATE = snapshot.usdToKrw;
+        }
+        try {
+          cleanupOldCache(cacheKey);
+          localStorage.setItem(cacheKey, JSON.stringify(snapshot));
+        } catch (_) {}
+        onUpdated(snapshot);
+      }
+
+      async function sync(onUpdated) {
+        const dateKey = getKstDateKey();
+        const cacheKey = `${CACHE_PREFIX}${dateKey}`;
+        let cachedSnapshot = null;
+
+        try {
+          const cached = localStorage.getItem(cacheKey);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && Array.isArray(parsed.kr) && Array.isArray(parsed.global)) {
+              cachedSnapshot = parsed;
+            }
+          }
+        } catch (_) {}
+
+        // 1) 오늘 이미 원격 스냅샷을 정상 수신해 캐시했다면 네트워크 요청 없이 즉시 사용
+        if (cachedSnapshot && cachedSnapshot.source === 'remote') {
+          if (cachedSnapshot.usdToKrw) USD_TO_KRW_RATE = cachedSnapshot.usdToKrw;
+          onUpdated(cachedSnapshot);
+          scheduleNextMidnightSync(onUpdated);
+          return;
+        }
+
+        // 2) 화면 공백 방지를 위해 기존 캐시 또는 내장 데이터를 먼저 즉시 표시
+        const initialSnapshot = cachedSnapshot || buildLocalFallbackSnapshot(dateKey);
+        onUpdated(initialSnapshot);
+
+        // 3) 백그라운드에서 GitHub 정적 snapshot.json을 1회 받아와 조용히 최신화
+        if (navigator.onLine !== false) {
+          const remoteSnapshot = await fetchRemoteSnapshot(dateKey);
+          if (remoteSnapshot) {
+            applyAndCache(cacheKey, remoteSnapshot, onUpdated);
+          } else if (!cachedSnapshot) {
+            applyAndCache(cacheKey, initialSnapshot, onUpdated);
+          }
+        }
+
+        scheduleNextMidnightSync(onUpdated);
+      }
+
+      function scheduleNextMidnightSync(onUpdated) {
+        if (midnightTimerId) clearTimeout(midnightTimerId);
+        const delay = getMsUntilNextKstMidnight();
+        midnightTimerId = setTimeout(() => {
+          sync(onUpdated);
+        }, delay);
+      }
+
+      // 오프라인 상태에서 열었다가 나중에 인터넷이 연결되면 자동으로 최신 스냅샷 재시도
+      function bindOnlineRetry(onUpdated) {
+        window.addEventListener('online', () => {
+          sync(onUpdated);
+        });
+      }
+
+      return { sync, bindOnlineRetry };
+    })();
+
+    /**
+// ... existing code ... -->
+    function init() {
+      loadFavorites();
+      bindEvents();
+      const handleSnapshot = (snapshot) => {
+        state.snapshot = snapshot;
+        renderAll();
+      };
+      // 백그라운드 하루 1회 동기화 엔진 시작 (UI 갱신 시간 표시 없음)
+      DailyMarketSyncEngine.sync(handleSnapshot);
+      DailyMarketSyncEngine.bindOnlineRetry(handleSnapshot);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
