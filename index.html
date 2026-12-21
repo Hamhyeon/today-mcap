@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>오늘의 시총 · 앱인토스(.ait)</title>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -109,6 +109,15 @@
     .logo-avatar img.loaded {
       opacity: 1;
     }
+    /* 토스 증권 로고는 꽉 찬 정사각형 이미지라 원 안을 가득 채움 */
+    .logo-avatar img.full {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .logo-avatar.has-full {
+      border-color: transparent;
+    }
     .logo-fallback {
       position: absolute;
       inset: 0;
@@ -129,7 +138,7 @@
 <body class="min-h-screen flex justify-center items-start sm:py-6">
 
   <!-- 420px 데스크톱 모바일 프레임 / 모바일 풀스크린 -->
-  <div id="app-frame" class="relative w-full sm:max-w-[420px] min-h-screen sm:min-h-[820px] sm:h-[88vh] sm:max-h-[890px] bg-tds-bg sm:rounded-[28px] sm:shadow-[0_20px_56px_rgba(25,31,40,0.16)] flex flex-col overflow-hidden">
+  <div id="app-frame" class="relative w-full sm:max-w-[420px] h-[100dvh] sm:min-h-[820px] sm:h-[88vh] sm:max-h-[890px] bg-tds-bg sm:rounded-[28px] sm:shadow-[0_20px_56px_rgba(25,31,40,0.16)] flex flex-col overflow-hidden">
 
     <!-- 상단 고정 앱인토스 전용 내비게이션 바 -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 h-[54px] flex items-center justify-between border-b border-tds-border/60 shrink-0">
@@ -275,53 +284,302 @@
     </div>
 
     <!-- TDS 토스트 알림 -->
-    <div id="tds-toast" class="tds-toast fixed sm:absolute bottom-7 left-1/2 z-50 bg-[#191F28]/92 text-white text-[13px] font-medium px-4 py-2.5 rounded-[14px] shadow-[0_8px_24px_rgba(0,0,0,0.22)] whitespace-nowrap"></div>
+    <div id="tds-toast" class="tds-toast fixed sm:absolute bottom-7 left-1/2 z-50 bg-[#191F28]/90 text-white text-[13px] font-medium px-4 py-2.5 rounded-[14px] shadow-[0_8px_24px_rgba(0,0,0,0.22)] whitespace-nowrap"></div>
 
   </div>
 
   <script>
     /**
      * ============================================================================
-     * 1. 상수 및 지수 데이터 (한국: 코스피·코스닥 / 전세계: S&P 500·나스닥·다우)
+     * 1. 원격 스냅샷 주소 및 기본 지수 데이터
+     *    - GitHub Actions가 매일 자동 갱신하는 snapshot.json을 불러옵니다.
      * ============================================================================
      */
-    let USD_TO_KRW_RATE = 1345.54; // 원격 snapshot.json의 최신 환율로 자동 갱신됨
+    // GitHub Actions가 매일 커밋하는 파일을 바로 읽음 (GitHub Pages 설정 불필요, CORS 허용)
+    const REMOTE_SNAPSHOT_URL = 'https://raw.githubusercontent.com/Hamhyeon/today-mcap/main/snapshot.json';
+    const DEFAULT_USD_TO_KRW = 1345.54;
+    let currentUsdToKrw = DEFAULT_USD_TO_KRW; // 원격 snapshot.json의 최신 환율로 자동 갱신됨
     const FAV_STORAGE_KEY = 'ait_mcap_favorites_v2';
 
-    /**
-     * GitHub Pages 또는 Raw URL 설정
-     * - GitHub 저장소를 만든 뒤 아래 YOUR_GITHUB_ID / YOUR_REPO 부분을 본인 계정으로 바꾸세요.
-     * - index.html과 같은 경로에 snapshot.json을 같이 올린 경우에는 수정 없이도 './snapshot.json'으로 동작합니다.
-     */
-    const REMOTE_SNAPSHOT_URL = 'https://YOUR_GITHUB_ID.github.io/YOUR_REPO/snapshot.json';
-
     const MARKET_INDICES = {
-// ... existing code ... -->
+      kr: [
+        {
+          id: 'KOSPI',
+          name: '코스피',
+          sub: 'KOSPI',
+          value: '5,150.48',
+          diff: '-3.18',
+          pct: -0.06,
+          points: [5168, 5162, 5155, 5160, 5154, 5148, 5150.48]
+        },
+        {
+          id: 'KOSDAQ',
+          name: '코스닥',
+          sub: 'KOSDAQ',
+          value: '746.92',
+          diff: '+3.46',
+          pct: 0.47,
+          points: [740.2, 741.8, 742.5, 741.9, 744.1, 745.6, 746.92]
+        }
+      ],
+      global: [
+        {
+          id: 'SP500',
+          name: 'S&P 500',
+          value: '7,301.14',
+          pct: 1.46,
+          points: [7180, 7196, 7215, 7232, 7258, 7280, 7301.14]
+        },
+        {
+          id: 'NASDAQ',
+          name: '나스닥',
+          value: '24,888.20',
+          pct: 1.92,
+          points: [24380, 24450, 24510, 24620, 24710, 24795, 24888.20]
+        },
+        {
+          id: 'DOW',
+          name: '다우',
+          value: '49,575.40',
+          pct: 1.23,
+          points: [48950, 49040, 49120, 49210, 49340, 49460, 49575.40]
+        }
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * 2. 내장 폴백용 한국 TOP 100 (오프라인/초기 로드 시 즉시 표시)
+     * 형식: [종목명, 종목코드, 시장, 섹터, 시총(억원), 등락률(%)]
+     * ============================================================================
+     */
+    const RAW_KR_TOP_100 = [
+      ['삼성전자', '005930', '코스피', '반도체', 12245000, -0.50],
+      ['SK하이닉스', '000660', '코스피', '반도체', 12182000, 1.24],
+      ['삼성전자우', '005935', '코스피', '반도체', 1284000, -0.32],
+      ['SK스퀘어', '402340', '코스피', 'IT·플랫폼', 942000, -1.39],
+      ['LG에너지솔루션', '373220', '코스피', '2차전지', 825000, -1.67],
+      ['삼성전기', '009150', '코스피', '전자·부품', 731000, 0.82],
+      ['삼성바이오로직스', '207940', '코스피', '바이오', 712000, -1.15],
+      ['현대차', '005380', '코스피', '자동차', 684000, 2.45],
+      ['삼성생명', '032830', '코스피', '금융', 529000, 0.95],
+      ['셀트리온', '068270', '코스피', '바이오', 518000, -0.94],
+      ['KB금융', '105560', '코스피', '금융', 496000, 0.42],
+      ['삼성물산', '028260', '코스피', '지주·상사', 479000, 0.85],
+      ['SK', '034730', '코스피', '지주·상사', 432000, -2.18],
+      ['신한지주', '055550', '코스피', '금융', 412000, 0.73],
+      ['기아', '000270', '코스피', '자동차', 385000, 1.16],
+      ['삼성SDI', '006400', '코스피', '2차전지', 368000, -0.95],
+      ['현대모비스', '012330', '코스피', '자동차', 354000, 2.64],
+      ['한화에어로스페이스', '012450', '코스피', '조선·방산', 346000, 3.12],
+      ['두산에너빌리티', '034020', '코스피', '전력·에너지', 323000, 1.85],
+      ['하나금융지주', '086790', '코스피', '금융', 311000, 1.53],
+      ['HD현대중공업', '329180', '코스피', '조선·방산', 294000, 3.42],
+      ['LG전자', '066570', '코스피', '전자·부품', 275000, -0.45],
+      ['삼성화재', '000810', '코스피', '금융', 258000, 0.61],
+      ['NAVER', '035420', '코스피', 'IT·플랫폼', 243000, -1.12],
+      ['LS ELECTRIC', '010120', '코스피', '전력·에너지', 234000, 2.88],
+      ['삼성에스디에스', '018260', '코스피', 'IT·플랫폼', 228000, 0.25],
+      ['HMM', '011200', '코스피', '운송·물류', 221000, -1.84],
+      ['POSCO홀딩스', '005490', '코스피', '소재·화학', 214000, -1.42],
+      ['우리금융지주', '316140', '코스피', '금융', 206000, 0.34],
+      ['메리츠금융지주', '138040', '코스피', '금융', 198000, 1.05],
+      ['알테오젠', '196170', '코스닥', '바이오', 195000, 3.84],
+      ['고려아연', '010130', '코스피', '소재·화학', 192000, -0.78],
+      ['효성중공업', '298040', '코스피', '전력·에너지', 189000, 2.15],
+      ['LG화학', '051910', '코스피', '소재·화학', 186000, -2.05],
+      ['HD현대일렉트릭', '267260', '코스피', '전력·에너지', 182000, 3.25],
+      ['HD한국조선해양', '009540', '코스피', '조선·방산', 176000, 1.94],
+      ['한국전력', '015760', '코스피', '전력·에너지', 171000, 0.00],
+      ['KT&G', '033780', '코스피', '소비재·유통', 166000, 0.48],
+      ['LG', '003550', '코스피', '지주·상사', 163000, -0.62],
+      ['포스코퓨처엠', '003670', '코스피', '2차전지', 160000, -2.35],
+      ['SK이노베이션', '096770', '코스피', '전력·에너지', 158000, -1.18],
+      ['현대글로비스', '086280', '코스피', '운송·물류', 155000, 1.32],
+      ['한화오션', '042660', '코스피', '조선·방산', 153000, 2.76],
+      ['SK텔레콤', '017670', '코스피', '통신', 151000, 0.18],
+      ['한미반도체', '042700', '코스피', '반도체', 149000, 3.55],
+      ['기업은행', '024110', '코스피', '금융', 144000, 0.52],
+      ['미래에셋증권', '006800', '코스피', '금융', 140000, 1.14],
+      ['카카오', '035720', '코스피', 'IT·플랫폼', 135000, -1.65],
+      ['삼성중공업', '010140', '코스피', '조선·방산', 131000, 2.08],
+      ['크래프톤', '259960', '코스피', '게임·엔터', 127000, 1.15],
+      ['KT', '030200', '코스피', '통신', 124000, 0.28],
+      ['한화시스템', '272210', '코스피', '조선·방산', 120000, 1.92],
+      ['대한항공', '003490', '코스피', '운송·물류', 114000, -0.42],
+      ['S-Oil', '010950', '코스피', '전력·에너지', 109000, -1.25],
+      ['HD현대', '267250', '코스피', '지주·상사', 106000, 0.96],
+      ['레인보우로보틱스', '277810', '코스닥', '로봇·기계', 103000, 3.65],
+      ['카카오뱅크', '323410', '코스피', '금융', 100000, -0.92],
+      ['두산', '000150', '코스피', '지주·상사', 98000, 1.48],
+      ['에코프로비엠', '247540', '코스닥', '2차전지', 96000, -2.44],
+      ['한국항공우주', '047810', '코스피', '조선·방산', 94000, 1.62],
+      ['DB손해보험', '005830', '코스피', '금융', 93000, 0.45],
+      ['아모레퍼시픽', '090430', '코스피', '소비재·유통', 92000, -1.08],
+      ['에코프로', '086520', '코스닥', '2차전지', 91000, -2.15],
+      ['NH투자증권', '005940', '코스피', '금융', 90000, 0.68],
+      ['삼양식품', '003230', '코스피', '소비재·유통', 88000, 2.94],
+      ['LIG넥스원', '079550', '코스피', '조선·방산', 86000, 2.31],
+      ['유한양행', '000100', '코스피', '바이오', 82000, 1.88],
+      ['현대로템', '064350', '코스피', '조선·방산', 79000, 3.18],
+      ['LG유플러스', '032640', '코스피', '통신', 77000, 0.00],
+      ['삼성증권', '016360', '코스피', '금융', 75000, 0.84],
+      ['한국금융지주', '071050', '코스피', '금융', 74000, 0.56],
+      ['하이브', '352820', '코스피', '게임·엔터', 72000, 1.45],
+      ['HLB', '028300', '코스닥', '바이오', 70000, -2.62],
+      ['LG이노텍', '011070', '코스피', '전자·부품', 68000, -0.88],
+      ['리가켐바이오', '141080', '코스닥', '바이오', 65000, 2.45],
+      ['카카오페이', '377300', '코스피', 'IT·플랫폼', 64000, -1.45],
+      ['코웨이', '021240', '코스피', '소비재·유통', 61000, 0.36],
+      ['LG디스플레이', '034220', '코스피', '전자·부품', 59000, -1.72],
+      ['한화솔루션', '009830', '코스피', '전력·에너지', 57000, -2.08],
+      ['오리온', '271560', '코스피', '소비재·유통', 56000, 0.72],
+      ['CJ제일제당', '097950', '코스피', '소비재·유통', 55000, -0.35],
+      ['키움증권', '039490', '코스피', '금융', 54000, 1.28],
+      ['현대해상', '001450', '코스피', '금융', 52000, 0.41],
+      ['리노공업', '058470', '코스닥', '반도체', 50500, 2.12],
+      ['휴젤', '145020', '코스닥', '바이오', 49200, 1.64],
+      ['HD현대마린솔루션', '443060', '코스피', '조선·방산', 47800, 1.42],
+      ['클래시스', '214150', '코스닥', '바이오', 46500, 1.18],
+      ['파마리서치', '214450', '코스닥', '바이오', 45400, 2.35],
+      ['펩트론', '087010', '코스닥', '바이오', 44600, 3.12],
+      ['삼천당제약', '000250', '코스닥', '바이오', 43800, -1.24],
+      ['HPSP', '403870', '코스닥', '반도체', 42900, 1.86],
+      ['이오테크닉스', '039030', '코스닥', '반도체', 41800, 0.94],
+      ['두산로보틱스', '454910', '코스피', '로봇·기계', 41200, -1.55],
+      ['LS', '006260', '코스피', '지주·상사', 40500, 0.62],
+      ['GS', '078930', '코스피', '지주·상사', 39800, 0.24],
+      ['엔씨소프트', '036570', '코스피', '게임·엔터', 39100, -1.85],
+      ['넷마블', '251270', '코스피', '게임·엔터', 38400, -1.12],
+      ['JYP Ent.', '035900', '코스닥', '게임·엔터', 37600, 1.38],
+      ['농심', '004370', '코스피', '소비재·유통', 36800, 0.45],
+      ['코스맥스', '192820', '코스피', '소비재·유통', 35900, 1.72],
+    ];
+
+    /**
+     * ============================================================================
+     * 3. 내장 폴백용 전세계 TOP 100 (오프라인/초기 로드 시 즉시 표시)
+     * 형식: [종목명, 티커, 국기, 국가명, 섹터, 시총($B), 등락률(%)]
+     * ============================================================================
+     */
+    const RAW_GLOBAL_TOP_100 = [
+      ['Apple', 'AAPL', '🇺🇸', '미국', '빅테크', 4920, 2.75],
+      ['NVIDIA', 'NVDA', '🇺🇸', '미국', '반도체', 3450, 2.50],
+      ['Microsoft', 'MSFT', '🇺🇸', '미국', '빅테크', 3270, 2.95],
+      ['Alphabet', 'GOOGL', '🇺🇸', '미국', '빅테크', 3260, 0.92],
+      ['Amazon', 'AMZN', '🇺🇸', '미국', '빅테크', 2910, 1.91],
+      ['SpaceX', 'SPCX', '🇺🇸', '미국', '우주·항공', 2100, 1.04],
+      ['Anthropic', 'ANT', '🇺🇸', '미국', 'AI·소프트웨어', 2070, 3.42],
+      ['Broadcom', 'AVGO', '🇺🇸', '미국', '반도체', 1900, 0.51],
+      ['TSMC', 'TSM', '🇹🇼', '대만', '반도체', 1840, -0.56],
+      ['Meta Platforms', 'META', '🇺🇸', '미국', '빅테크', 1780, 1.23],
+      ['Saudi Aramco', '2222.SR', '🇸🇦', '사우디', '에너지', 1740, 0.15],
+      ['Tesla', 'TSLA', '🇺🇸', '미국', '자동차', 1620, 3.85],
+      ['Eli Lilly', 'LLY', '🇺🇸', '미국', '헬스케어', 1240, -0.75],
+      ['Berkshire Hathaway', 'BRK.B', '🇺🇸', '미국', '금융', 1180, 1.69],
+      ['Micron Technology', 'MU', '🇺🇸', '미국', '반도체', 1010, -2.41],
+      ['Walmart', 'WMT', '🇺🇸', '미국', '소비재·유통', 960, 1.38],
+      ['Samsung Electronics', '005930.KS', '🇰🇷', '한국', '반도체', 910, -0.50],
+      ['SK hynix', '000660.KS', '🇰🇷', '한국', '반도체', 905, 1.24],
+      ['JPMorgan Chase', 'JPM', '🇺🇸', '미국', '금융', 810, 1.11],
+      ['Visa', 'V', '🇺🇸', '미국', '금융', 790, 1.08],
+      ['Tencent', '0700.HK', '🇨🇳', '중국', '빅테크', 645, -0.94],
+      ['Oracle', 'ORCL', '🇺🇸', '미국', 'AI·소프트웨어', 632, 1.88],
+      ['Mastercard', 'MA', '🇺🇸', '미국', '금융', 618, 0.96],
+      ['ExxonMobil', 'XOM', '🇺🇸', '미국', '에너지', 595, 2.18],
+      ['Costco', 'COST', '🇺🇸', '미국', '소비재·유통', 562, 0.84],
+      ['Netflix', 'NFLX', '🇺🇸', '미국', '빅테크', 540, 2.04],
+      ['UnitedHealth', 'UNH', '🇺🇸', '미국', '헬스케어', 518, -0.82],
+      ['ASML', 'ASML', '🇳🇱', '네덜란드', '반도체', 505, -1.14],
+      ['Procter & Gamble', 'PG', '🇺🇸', '미국', '소비재·유통', 488, 0.31],
+      ['Johnson & Johnson', 'JNJ', '🇺🇸', '미국', '헬스케어', 475, 0.42],
+      ['Bank of America', 'BAC', '🇺🇸', '미국', '금융', 462, 1.05],
+      ['Novo Nordisk', 'NVO', '🇩🇰', '덴마크', '헬스케어', 454, -1.48],
+      ['SAP', 'SAP', '🇩🇪', '독일', 'AI·소프트웨어', 446, 1.18],
+      ['Palantir', 'PLTR', '🇺🇸', '미국', 'AI·소프트웨어', 438, 3.64],
+      ['AMD', 'AMD', '🇺🇸', '미국', '반도체', 425, 1.12],
+      ['Home Depot', 'HD', '🇺🇸', '미국', '소비재·유통', 416, 0.74],
+      ['AbbVie', 'ABBV', '🇺🇸', '미국', '헬스케어', 408, -0.38],
+      ['Chevron', 'CVX', '🇺🇸', '미국', '에너지', 396, 1.45],
+      ['Coca-Cola', 'KO', '🇺🇸', '미국', '소비재·유통', 389, 0.18],
+      ['LVMH', 'MC.PA', '🇫🇷', '프랑스', '소비재·유통', 381, -0.78],
+      ['Hermes', 'RMS.PA', '🇫🇷', '프랑스', '소비재·유통', 372, 0.64],
+      ['Toyota', 'TM', '🇯🇵', '일본', '자동차', 364, 0.58],
+      ['Salesforce', 'CRM', '🇺🇸', '미국', 'AI·소프트웨어', 356, -0.64],
+      ['ICBC', '1398.HK', '🇨🇳', '중국', '금융', 348, 0.08],
+      ['China Mobile', '0941.HK', '🇨🇳', '중국', '통신', 341, 0.14],
+      ['T-Mobile US', 'TMUS', '🇺🇸', '미국', '통신', 334, 0.72],
+      ['Cisco', 'CSCO', '🇺🇸', '미국', 'AI·소프트웨어', 328, 0.65],
+      ['GE Aerospace', 'GE', '🇺🇸', '미국', '우주·항공', 321, 2.34],
+      ['Morgan Stanley', 'MS', '🇺🇸', '미국', '금융', 315, 1.24],
+      ['Goldman Sachs', 'GS', '🇺🇸', '미국', '금융', 309, 1.52],
+      ['Wells Fargo', 'WFC', '🇺🇸', '미국', '금융', 302, 0.85],
+      ['AstraZeneca', 'AZN', '🇬🇧', '영국', '헬스케어', 296, -0.34],
+      ['Roche', 'ROG.SW', '🇨🇭', '스위스', '헬스케어', 291, -0.46],
+      ['Novartis', 'NVS', '🇨🇭', '스위스', '헬스케어', 285, 0.26],
+      ['Linde', 'LIN', '🇮🇪', '아일랜드', '산업재', 279, 0.46],
+      ['IBM', 'IBM', '🇺🇸', '미국', 'AI·소프트웨어', 274, 0.68],
+      ['Caterpillar', 'CAT', '🇺🇸', '미국', '산업재', 268, 1.06],
+      ['Intuitive Surgical', 'ISRG', '🇺🇸', '미국', '헬스케어', 263, 1.94],
+      ['ServiceNow', 'NOW', '🇺🇸', '미국', 'AI·소프트웨어', 258, 1.74],
+      ['Accenture', 'ACN', '🇮🇪', '아일랜드', 'AI·소프트웨어', 253, 0.52],
+      ["McDonald's", 'MCD', '🇺🇸', '미국', '소비재·유통', 248, 0.24],
+      ['Abbott', 'ABT', '🇺🇸', '미국', '헬스케어', 244, 0.38],
+      ['Siemens', 'SIE.DE', '🇩🇪', '독일', '산업재', 239, 0.94],
+      ['Reliance Industries', 'RELIANCE.NS', '🇮🇳', '인도', '에너지', 235, 0.76],
+      ['Alibaba', 'BABA', '🇨🇳', '중국', '빅테크', 231, -1.92],
+      ['PetroChina', '601857.SS', '🇨🇳', '중국', '에너지', 227, 0.35],
+      ['Agricultural Bank of China', '601288.SS', '🇨🇳', '중국', '금융', 224, 0.12],
+      ['HSBC', 'HSBC', '🇬🇧', '영국', '금융', 220, 0.44],
+      ['Shell', 'SHEL', '🇬🇧', '영국', '에너지', 217, 0.92],
+      ['RTX', 'RTX', '🇺🇸', '미국', '우주·항공', 214, 1.62],
+      ['Thermo Fisher', 'TMO', '🇺🇸', '미국', '헬스케어', 211, 0.88],
+      ['Qualcomm', 'QCOM', '🇺🇸', '미국', '반도체', 208, 0.62],
+      ['Texas Instruments', 'TXN', '🇺🇸', '미국', '반도체', 205, -0.48],
+      ['Adobe', 'ADBE', '🇺🇸', '미국', 'AI·소프트웨어', 202, -1.68],
+      ['AppLovin', 'APP', '🇺🇸', '미국', 'AI·소프트웨어', 199, 3.18],
+      ['Philip Morris', 'PM', '🇺🇸', '미국', '소비재·유통', 196, 0.54],
+      ['Booking Holdings', 'BKNG', '🇺🇸', '미국', '소비재·유통', 193, 1.15],
+      ['Uber', 'UBER', '🇺🇸', '미국', '빅테크', 190, 2.46],
+      ['American Express', 'AXP', '🇺🇸', '미국', '금융', 188, 1.28],
+      ['BlackRock', 'BLK', '🇺🇸', '미국', '금융', 185, 1.09],
+      ['Charles Schwab', 'SCHW', '🇺🇸', '미국', '금융', 183, 0.74],
+      ['Walt Disney', 'DIS', '🇺🇸', '미국', '소비재·유통', 180, 1.15],
+      ['NextEra Energy', 'NEE', '🇺🇸', '미국', '에너지', 178, 0.42],
+      ['AT&T', 'T', '🇺🇸', '미국', '통신', 176, -0.18],
+      ['Verizon', 'VZ', '🇺🇸', '미국', '통신', 174, -0.32],
+      ['PepsiCo', 'PEP', '🇺🇸', '미국', '소비재·유통', 172, 0.00],
+      ['Sony', 'SONY', '🇯🇵', '일본', '빅테크', 170, 1.42],
+      ['Mitsubishi UFJ', 'MUFG', '🇯🇵', '일본', '금융', 168, 1.32],
+      ["L'Oreal", 'OR.PA', '🇫🇷', '프랑스', '소비재·유통', 166, -0.42],
+      ['Inditex', 'ITX.MC', '🇪🇸', '스페인', '소비재·유통', 164, 0.68],
+      ['Schneider Electric', 'SU.PA', '🇫🇷', '프랑스', '산업재', 162, 1.12],
+      ['Airbus', 'AIR.PA', '🇫🇷', '프랑스', '우주·항공', 160, 0.85],
+      ['Allianz', 'ALV.DE', '🇩🇪', '독일', '금융', 158, 0.54],
+      ['BHP', 'BHP', '🇦🇺', '호주', '산업재', 156, -1.04],
+      ['Royal Bank of Canada', 'RY', '🇨🇦', '캐나다', '금융', 154, 0.52],
+      ['Shopify', 'SHOP', '🇨🇦', '캐나다', 'AI·소프트웨어', 152, 2.35],
+      ['MercadoLibre', 'MELI', '🇺🇾', '우루과이', '빅테크', 150, 1.84],
+      ['BYD', '1211.HK', '🇨🇳', '중국', '자동차', 148, 2.15],
+      ['CATL', '300750.SZ', '🇨🇳', '중국', '산업재', 146, 1.95],
+      ['Kweichow Moutai', '600519.SS', '🇨🇳', '중국', '소비재·유통', 144, -1.12],
+    ];
+
     /**
      * ============================================================================
      * 4. 백그라운드 하루 1회 자동 갱신 엔진 (UI 노출 없이 조용히 동작)
-     *    - KST 기준 날짜 키('ait_mcap_daily_snapshot_YYYY-MM-DD')로 localStorage 캐싱
-     *    - GitHub Actions가 하루 1회 갱신하는 정적 snapshot.json 자동 로드 (서버 비용 0원)
-     *    - 오프라인 시 내장 스냅샷으로 즉시 렌더링, 온라인 복구 시 조용히 최신화
-     *    - 다음 KST 자정(00:00:00) 자동 타이머 예약
+     *    - KST 날짜 키('ait_mcap_daily_snapshot_YYYY-MM-DD')로 하루 1회 원격 동기화
+     *    - GitHub Pages에 배포된 snapshot.json(REMOTE_SNAPSHOT_URL)에서 최신 데이터 수신
+     *    - 오프라인 시 내장/직전 캐시 데이터 즉시 표시 후 온라인 복귀 시 자동 재동기화
+     *    - 다음 KST 자정(00:00:01) 자동 타이머 예약
      * ============================================================================
      */
     const DailyMarketSyncEngine = (() => {
       const CACHE_PREFIX = 'ait_mcap_daily_snapshot_';
+      const LAST_REMOTE_KEY = 'ait_mcap_last_remote_snapshot';
       let midnightTimerId = null;
-
-      function getSnapshotUrls(dateKey) {
-        const urls = [];
-        // 1순위: 사용자가 설정한 GitHub Pages / CDN URL
-        if (REMOTE_SNAPSHOT_URL && !REMOTE_SNAPSHOT_URL.includes('YOUR_GITHUB_ID')) {
-          urls.push(`${REMOTE_SNAPSHOT_URL}?v=${encodeURIComponent(dateKey)}`);
-        }
-        // 2순위: 같은 호스트에 함께 배포된 snapshot.json
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-          urls.push(`./snapshot.json?v=${encodeURIComponent(dateKey)}`);
-        }
-        return urls;
-      }
+      let onlineListenerBound = false;
+      let lastCallback = null;
 
       function getKstDateKey(date = new Date()) {
         const kstMs = date.getTime() + (9 * 60 * 60 * 1000);
@@ -372,47 +630,62 @@
         return {
           dateKey,
           source: 'fallback',
-          usdToKrw: USD_TO_KRW_RATE,
+          usdToKrw: DEFAULT_USD_TO_KRW,
           indices: MARKET_INDICES,
           kr,
           global
         };
       }
 
-      async function fetchRemoteSnapshot(dateKey) {
-        const urls = getSnapshotUrls(dateKey);
-        for (const url of urls) {
-          try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 4000);
-            const res = await fetch(url, {
-              method: 'GET',
-              headers: { 'Accept': 'application/json' },
-              cache: 'no-store',
-              signal: controller.signal
-            });
-            clearTimeout(timeoutId);
+      function normalizeRemoteSnapshot(payload, fallbackDateKey) {
+        const mergedIndices = {
+          kr: (payload.indices && Array.isArray(payload.indices.kr) && payload.indices.kr.length === 2)
+            ? payload.indices.kr
+            : MARKET_INDICES.kr,
+          global: (payload.indices && Array.isArray(payload.indices.global) && payload.indices.global.length === 3)
+            ? payload.indices.global
+            : MARKET_INDICES.global,
+        };
 
-            if (res.ok) {
-              const payload = await res.json();
-              if (
-                payload &&
-                Array.isArray(payload.kr) && payload.kr.length > 0 &&
-                Array.isArray(payload.global) && payload.global.length > 0
-              ) {
-                return {
-                  dateKey,
-                  source: 'remote',
-                  usdToKrw: Number(payload.usdToKrw) || USD_TO_KRW_RATE,
-                  indices: payload.indices || MARKET_INDICES,
-                  kr: payload.kr,
-                  global: payload.global
-                };
-              }
+        const rate = (typeof payload.usdToKrw === 'number' && Number.isFinite(payload.usdToKrw) && payload.usdToKrw > 500)
+          ? payload.usdToKrw
+          : DEFAULT_USD_TO_KRW;
+
+        return {
+          dateKey: payload.dateKey || fallbackDateKey,
+          syncedDateKey: fallbackDateKey,
+          source: 'remote',
+          usdToKrw: rate,
+          indices: mergedIndices,
+          kr: payload.kr,
+          global: payload.global
+        };
+      }
+
+      async function fetchRemoteSnapshot(dateKey) {
+        if (!REMOTE_SNAPSHOT_URL) return null;
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 5000);
+          const sep = REMOTE_SNAPSHOT_URL.includes('?') ? '&' : '?';
+          const bucket = Math.floor(Date.now() / (30 * 60 * 1000)); // 30분 단위 캐시 버스터
+          const url = `${REMOTE_SNAPSHOT_URL}${sep}v=${encodeURIComponent(dateKey)}-${bucket}`;
+          const res = await fetch(url, {
+            method: 'GET',
+            cache: 'no-cache',
+            headers: { 'Accept': 'application/json' },
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload && Array.isArray(payload.kr) && payload.kr.length > 0 && Array.isArray(payload.global) && payload.global.length > 0) {
+              return normalizeRemoteSnapshot(payload, dateKey);
             }
-          } catch (_) {
-            // 다음 후보 URL 시도
           }
+        } catch (_) {
+          // 네트워크 미연결 또는 일시 오류 시 조용히 폴백 유지
         }
         return null;
       }
@@ -428,52 +701,51 @@
         } catch (_) {}
       }
 
-      function applyAndCache(cacheKey, snapshot, onUpdated) {
-        if (snapshot.usdToKrw && Number.isFinite(snapshot.usdToKrw)) {
-          USD_TO_KRW_RATE = snapshot.usdToKrw;
-        }
+      function loadCachedSnapshot(key) {
         try {
-          cleanupOldCache(cacheKey);
-          localStorage.setItem(cacheKey, JSON.stringify(snapshot));
+          const raw = localStorage.getItem(key);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.kr) && Array.isArray(parsed.global) && parsed.kr.length > 0) {
+            return parsed;
+          }
         } catch (_) {}
-        onUpdated(snapshot);
+        return null;
       }
 
       async function sync(onUpdated) {
+        lastCallback = onUpdated;
         const dateKey = getKstDateKey();
         const cacheKey = `${CACHE_PREFIX}${dateKey}`;
-        let cachedSnapshot = null;
 
-        try {
-          const cached = localStorage.getItem(cacheKey);
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (parsed && Array.isArray(parsed.kr) && Array.isArray(parsed.global)) {
-              cachedSnapshot = parsed;
-            }
-          }
-        } catch (_) {}
-
-        // 1) 오늘 이미 원격 스냅샷을 정상 수신해 캐시했다면 네트워크 요청 없이 즉시 사용
-        if (cachedSnapshot && cachedSnapshot.source === 'remote') {
-          if (cachedSnapshot.usdToKrw) USD_TO_KRW_RATE = cachedSnapshot.usdToKrw;
-          onUpdated(cachedSnapshot);
+        // 1) 오늘 이미 원격 동기화가 완료된 캐시가 있으면 즉시 사용 (하루 1회 호출 보장)
+        const todayCached = loadCachedSnapshot(cacheKey);
+        // (Actions가 늦게 돌아 '어제 파일'을 받아둔 경우엔 다시 받아봄)
+        if (todayCached && todayCached.source === 'remote' && todayCached.dateKey === dateKey) {
+          onUpdated(todayCached);
           scheduleNextMidnightSync(onUpdated);
           return;
         }
 
-        // 2) 화면 공백 방지를 위해 기존 캐시 또는 내장 데이터를 먼저 즉시 표시
-        const initialSnapshot = cachedSnapshot || buildLocalFallbackSnapshot(dateKey);
-        onUpdated(initialSnapshot);
+        // 2) 대기 시간 없이 직전 원격 캐시 또는 내장 데이터를 먼저 화면에 즉시 표시
+        const lastRemote = loadCachedSnapshot(LAST_REMOTE_KEY);
+        onUpdated(lastRemote || buildLocalFallbackSnapshot(dateKey));
 
-        // 3) 백그라운드에서 GitHub 정적 snapshot.json을 1회 받아와 조용히 최신화
-        if (navigator.onLine !== false) {
-          const remoteSnapshot = await fetchRemoteSnapshot(dateKey);
-          if (remoteSnapshot) {
-            applyAndCache(cacheKey, remoteSnapshot, onUpdated);
-          } else if (!cachedSnapshot) {
-            applyAndCache(cacheKey, initialSnapshot, onUpdated);
-          }
+        // 3) 인터넷 연결 시 백그라운드에서 GitHub Pages의 최신 snapshot.json 수신
+        const remoteSnapshot = await fetchRemoteSnapshot(dateKey);
+        if (remoteSnapshot) {
+          try {
+            cleanupOldCache(cacheKey);
+            localStorage.setItem(cacheKey, JSON.stringify(remoteSnapshot));
+            localStorage.setItem(LAST_REMOTE_KEY, JSON.stringify(remoteSnapshot));
+          } catch (_) {}
+          onUpdated(remoteSnapshot);
+        } else if (!onlineListenerBound) {
+          // 오프라인이었다면 인터넷이 다시 연결되는 순간 자동으로 1회 동기화
+          onlineListenerBound = true;
+          window.addEventListener('online', () => {
+            if (lastCallback) sync(lastCallback);
+          });
         }
 
         scheduleNextMidnightSync(onUpdated);
@@ -487,28 +759,990 @@
         }, delay);
       }
 
-      // 오프라인 상태에서 열었다가 나중에 인터넷이 연결되면 자동으로 최신 스냅샷 재시도
-      function bindOnlineRetry(onUpdated) {
-        window.addEventListener('online', () => {
-          sync(onUpdated);
-        });
-      }
-
-      return { sync, bindOnlineRetry };
+      return { sync };
     })();
 
     /**
-// ... existing code ... -->
+     * ============================================================================
+     * 5. 앱 상태 및 유틸리티
+     * ============================================================================
+     */
+    const state = {
+      tab: 'kr',            // 'kr' | 'global'
+      currency: 'USD',      // 'USD' | 'KRW'
+      query: '',
+      filter: 'ALL',        // 'ALL' | 'FAV' | 'KR_ONLY' | 섹터명
+      favorites: new Set(),
+      snapshot: null,
+      selectedStock: null,
+    };
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(FAV_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) state.favorites = new Set(arr);
+        }
+      } catch (_) {}
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(state.favorites)));
+      } catch (_) {}
+    }
+
+    function toggleFavorite(stockId) {
+      if (state.favorites.has(stockId)) {
+        state.favorites.delete(stockId);
+        showToast('관심종목에서 해제했어요');
+      } else {
+        state.favorites.add(stockId);
+        showToast('관심종목에 추가했어요');
+      }
+      saveFavorites();
+      renderFilterChips();
+      renderRankingList();
+      if (state.selectedStock && state.selectedStock.id === stockId) {
+        renderDetailSheet(state.selectedStock);
+      }
+    }
+
+    function formatKrMcap(eok) {
+      if (eok >= 10000) {
+        const jo = Math.floor(eok / 10000);
+        const rem = Math.round((eok % 10000) / 1000);
+        if (jo >= 1000) return `${jo.toLocaleString('ko-KR')}조`;
+        return rem > 0 ? `${jo.toLocaleString('ko-KR')}.${rem}조` : `${jo.toLocaleString('ko-KR')}조`;
+      }
+      return `${eok.toLocaleString('ko-KR')}억`;
+    }
+
+    // 바텀시트용 읽기 쉬운 한국 시총 표기 (예: 1,224조 5,000억 원)
+    function formatKrMcapFull(eok) {
+      const rounded = Math.round(eok);
+      if (rounded >= 10000) {
+        const jo = Math.floor(rounded / 10000);
+        const rem = rounded % 10000;
+        if (rem > 0) {
+          return `${jo.toLocaleString('ko-KR')}조 ${rem.toLocaleString('ko-KR')}억 원`;
+        }
+        return `${jo.toLocaleString('ko-KR')}조 원`;
+      }
+      return `${rounded.toLocaleString('ko-KR')}억 원`;
+    }
+
+    function formatGlobalMcap(mcapB, currency) {
+      if (currency === 'KRW') {
+        const jo = (mcapB * currentUsdToKrw) / 1000;
+        if (jo >= 1000) return `${Math.round(jo).toLocaleString('ko-KR')}조`;
+        return `${jo.toFixed(1)}조`;
+      }
+      if (mcapB >= 1000) return `$${(mcapB / 1000).toFixed(2)}T`;
+      return `$${mcapB.toFixed(0)}B`;
+    }
+
+    // 전세계 시총 원화 체감 표기 (예: 약 6,620조 원)
+    function formatGlobalKrwApprox(mcapB) {
+      const jo = (mcapB * currentUsdToKrw) / 1000;
+      if (jo >= 100) return `약 ${Math.round(jo).toLocaleString('ko-KR')}조 원`;
+      return `약 ${jo.toFixed(1)}조 원`;
+    }
+
+    function getAvatarColor(seedStr) {
+      const palette = [
+        ['#E8F3FF', '#3182F6'],
+        ['#FFEBEE', '#F04452'],
+        ['#E8FAF0', '#00B36B'],
+        ['#FFF4E5', '#F57C00'],
+        ['#F3E8FF', '#8B5CF6'],
+        ['#E0F2FE', '#0284C7'],
+      ];
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash = (hash * 31 + seedStr.charCodeAt(i)) % 997;
+      }
+      return palette[hash % palette.length];
+    }
+
+    /**
+     * ============================================================================
+     * 5-1. 실제 기업 로고 다단계 리졸버 & 자동 폴백 엔진
+     *  1순위: CompaniesMarketCap 64px PNG
+     *  2순위: CompaniesMarketCap 64px WEBP
+     *  3순위: Parqet Symbol Logo PNG (미국/글로벌 주요 티커)
+     *  4순위: Google Favicon API (공식 도메인 매핑, 16px 이하 기본 지구본 자동 필터링)
+     *  최종: 브랜드 컬러 이니셜 배지(.logo-fallback)
+     * ============================================================================
+     */
+    const CMC_SYMBOL_OVERRIDE = {
+      'GOOGL': 'GOOG',
+      'BRK.B': 'BRK-B',
+      'SPCX': 'SPACEX',
+      'ANT': 'ANTHROPIC',
+      '2222.SR': '2222.SR',
+      '0700.HK': '0700.HK',
+      'MC.PA': 'MC.PA',
+      'RMS.PA': 'RMS.PA',
+      'OR.PA': 'OR.PA',
+      'SU.PA': 'SU.PA',
+      'AIR.PA': 'AIR.PA',
+      'ROG.SW': 'ROG.SW',
+      'SIE.DE': 'SIE.DE',
+      'ALV.DE': 'ALV.DE',
+      'ITX.MC': 'ITX.MC',
+      '1398.HK': '1398.HK',
+      '0941.HK': '0941.HK',
+      '1211.HK': '1211.HK',
+      '600519.SS': '600519.SS',
+      '601857.SS': '601857.SS',
+      '601288.SS': '601288.SS',
+      '300750.SZ': '300750.SZ',
+      'RELIANCE.NS': 'RELIANCE.NS',
+      '005930.KS': '005930.KS',
+      '000660.KS': '000660.KS',
+    };
+
+    const KR_DOMAIN_MAP = {
+      '005930': 'samsung.com', '005935': 'samsung.com', '000660': 'skhynix.com',
+      '402340': 'sksquare.com', '373220': 'lgensol.com', '009150': 'samsungsem.com',
+      '207940': 'samsungbiologics.com', '005380': 'hyundai.com', '032830': 'samsunglife.com',
+      '068270': 'celltrion.com', '105560': 'kbstar.com', '028260': 'samsungcnt.com',
+      '034730': 'sk.com', '055550': 'shinhangroup.com', '000270': 'kia.com',
+      '006400': 'samsungsdi.co.kr', '012330': 'mobis.co.kr', '012450': 'hanwhaaerospace.com',
+      '034020': 'doosanenerbility.com', '086790': 'hanafn.com', '329180': 'hhi.co.kr',
+      '066570': 'lge.co.kr', '000810': 'samsungfire.com', '035420': 'navercorp.com',
+      '010120': 'ls-electric.com', '018260': 'samsungsds.com', '011200': 'hmm21.com',
+      '005490': 'posco-inc.com', '316140': 'woorifg.com', '138040': 'meritzgroup.com',
+      '196170': 'alteogen.com', '010130': 'koreazinc.co.kr', '298040': 'hyosungheavyindustries.com',
+      '051910': 'lgchem.com', '267260': 'hd-hyundaielectric.com', '009540': 'hdksoe.co.kr',
+      '015760': 'kepco.co.kr', '033780': 'ktng.com', '003550': 'lg.co.kr',
+      '003670': 'poscofuturem.com', '096770': 'skinnovation.com', '086280': 'glovis.net',
+      '042660': 'hanwhaocean.com', '017670': 'sktelecom.com', '042700': 'hanmisemi.com',
+      '024110': 'ibk.co.kr', '006800': 'securities.miraeasset.com', '035720': 'kakaocorp.com',
+      '010140': 'samsungshi.com', '259960': 'krafton.com', '030200': 'kt.com',
+      '272210': 'hanwhasystems.com', '003490': 'koreanair.com', '010950': 's-oil.com',
+      '267250': 'hd.com', '277810': 'rainbow-robotics.com', '323410': 'kakaobank.com',
+      '000150': 'doosan.com', '247540': 'ecoprobm.co.kr', '047810': 'koreaaero.com',
+      '005830': 'idbins.com', '090430': 'apgroup.com', '086520': 'ecopro.co.kr',
+      '005940': 'nhqv.com', '003230': 'samyangfoods.com', '079550': 'lignex1.com',
+      '000100': 'yuhan.co.kr', '064350': 'hyundai-rotem.co.kr', '032640': 'lguplus.com',
+      '016360': 'samsungpop.com', '071050': 'truefriend.com', '352820': 'hybecorp.com',
+      '028300': 'hlb-group.com', '011070': 'lginnotek.com', '141080': 'legochembio.com',
+      '377300': 'kakaopay.com', '021240': 'coway.com', '034220': 'lgdisplay.com',
+      '009830': 'hanwhasolutions.com', '271560': 'orionworld.com', '097950': 'cj.co.kr',
+      '039490': 'kiwoom.com', '001450': 'hi.co.kr', '058470': 'leeno.co.kr',
+      '145020': 'hugel.co.kr', '443060': 'hd-marinesolution.com', '214150': 'classys.com',
+      '214450': 'pharmaresearch.co.kr', '087010': 'peptron.co.kr', '000250': 'scd.co.kr',
+      '403870': 'hpsp.co.kr', '039030': 'eotechnics.com', '454910': 'doosanrobotics.com',
+      '006260': 'lsholdings.com', '078930': 'gs.co.kr', '036570': 'ncsoft.com',
+      '251270': 'netmarble.com', '035900': 'jype.com', '004370': 'nongshim.com',
+      '192820': 'cosmax.com',
+    };
+
+    const GLOBAL_DOMAIN_MAP = {
+      'AAPL': 'apple.com', 'NVDA': 'nvidia.com', 'MSFT': 'microsoft.com',
+      'GOOGL': 'google.com', 'AMZN': 'amazon.com', 'SPCX': 'spacex.com',
+      'ANT': 'anthropic.com', 'AVGO': 'broadcom.com', 'TSM': 'tsmc.com',
+      'META': 'meta.com', '2222.SR': 'aramco.com', 'TSLA': 'tesla.com',
+      'LLY': 'lilly.com', 'BRK.B': 'berkshirehathaway.com', 'MU': 'micron.com',
+      'WMT': 'walmart.com', '005930.KS': 'samsung.com', '000660.KS': 'skhynix.com',
+      'JPM': 'jpmorganchase.com', 'V': 'visa.com', '0700.HK': 'tencent.com',
+      'ORCL': 'oracle.com', 'MA': 'mastercard.com', 'XOM': 'exxonmobil.com',
+      'COST': 'costco.com', 'NFLX': 'netflix.com', 'UNH': 'unitedhealthgroup.com',
+      'ASML': 'asml.com', 'PG': 'pg.com', 'JNJ': 'jnj.com',
+      'BAC': 'bankofamerica.com', 'NVO': 'novonordisk.com', 'SAP': 'sap.com',
+      'PLTR': 'palantir.com', 'AMD': 'amd.com', 'HD': 'homedepot.com',
+      'ABBV': 'abbvie.com', 'CVX': 'chevron.com', 'KO': 'coca-cola.com',
+      'MC.PA': 'lvmh.com', 'RMS.PA': 'hermes.com', 'TM': 'toyota.com',
+      'CRM': 'salesforce.com', '1398.HK': 'icbc.com.cn', '0941.HK': 'chinamobileltd.com',
+      'TMUS': 't-mobile.com', 'CSCO': 'cisco.com', 'GE': 'geaerospace.com',
+      'MS': 'morganstanley.com', 'GS': 'goldmansachs.com', 'WFC': 'wellsfargo.com',
+      'AZN': 'astrazeneca.com', 'ROG.SW': 'roche.com', 'NVS': 'novartis.com',
+      'LIN': 'linde.com', 'IBM': 'ibm.com', 'CAT': 'caterpillar.com',
+      'ISRG': 'intuitive.com', 'NOW': 'servicenow.com', 'ACN': 'accenture.com',
+      'MCD': 'mcdonalds.com', 'ABT': 'abbott.com', 'SIE.DE': 'siemens.com',
+      'RELIANCE.NS': 'ril.com', 'BABA': 'alibaba.com', '601857.SS': 'petrochina.com.cn',
+      '601288.SS': 'abchina.com', 'HSBC': 'hsbc.com', 'SHEL': 'shell.com',
+      'RTX': 'rtx.com', 'TMO': 'thermofisher.com', 'QCOM': 'qualcomm.com',
+      'TXN': 'ti.com', 'ADBE': 'adobe.com', 'APP': 'applovin.com',
+      'PM': 'pmi.com', 'BKNG': 'bookingholdings.com', 'UBER': 'uber.com',
+      'AXP': 'americanexpress.com', 'BLK': 'blackrock.com', 'SCHW': 'schwab.com',
+      'DIS': 'thewaltdisneycompany.com', 'NEE': 'nexteraenergy.com', 'T': 'att.com',
+      'VZ': 'verizon.com', 'PEP': 'pepsico.com', 'SONY': 'sony.com',
+      'MUFG': 'mufg.jp', 'OR.PA': 'loreal.com', 'ITX.MC': 'inditex.com',
+      'SU.PA': 'se.com', 'AIR.PA': 'airbus.com', 'ALV.DE': 'allianz.com',
+      'BHP': 'bhp.com', 'RY': 'rbc.com', 'SHOP': 'shopify.com',
+      'MELI': 'mercadolibre.com', '1211.HK': 'byd.com', '300750.SZ': 'catl.com',
+      '600519.SS': 'moutaichina.com',
+    };
+
+    // 토스 증권 로고 (480×480). 없는 종목은 403 → 다음 후보로 자동 폴백
+    const TOSS_LOGO = (code) => `https://static.toss.im/png-icons/securities/icn-sec-fill-${encodeURIComponent(code)}.png`;
+
+    function getTossLogoCode(item, isKr) {
+      const t = String(item.ticker || '').toUpperCase();
+      if (isKr) return t;                                   // 005930
+      const kr = t.match(/^(\d{6})\.K[SQ]$/);
+      if (kr) return kr[1];                                 // 005930.KS → 005930
+      if (/^BRK[-.]B$/.test(t)) return 'BRK.B';
+      if (/^[A-Z]{1,5}$/.test(t)) return t;                 // 미국 상장 티커 (AAPL, TSM, ASML ...)
+      return '';                                            // 2222.SR 같은 해외 현지 티커는 건너뜀
+    }
+
+    function getLogoCandidates(item, isKr) {
+      const candidates = [];
+      let cmcSymbol = '';
+
+      // 0순위: 토스 증권 로고
+      const tossCode = getTossLogoCode(item, isKr);
+      if (tossCode) candidates.push(TOSS_LOGO(tossCode));
+
+      if (isKr) {
+        const suffix = item.market === '코스닥' ? 'KQ' : 'KS';
+        cmcSymbol = `${item.ticker}.${suffix}`;
+      } else {
+        const raw = String(item.ticker || '').toUpperCase();
+        cmcSymbol = CMC_SYMBOL_OVERRIDE[raw] || raw;
+      }
+
+      const encodedCmc = encodeURIComponent(cmcSymbol);
+      // 1순위: CompaniesMarketCap PNG
+      candidates.push(`https://companiesmarketcap.com/img/company-logos/64/${encodedCmc}.png`);
+      // 2순위: CompaniesMarketCap WEBP
+      candidates.push(`https://companiesmarketcap.com/img/company-logos/64/${encodedCmc}.webp`);
+
+      // 3순위: 미국/글로벌 주요 티커 Parqet 로고
+      if (!isKr && /^[A-Z0-9.-]+$/.test(item.ticker) && !item.ticker.includes('.')) {
+        candidates.push(`https://assets.parqet.com/logos/symbol/${encodeURIComponent(item.ticker)}?format=png`);
+      }
+
+      // 4순위: 공식 도메인 Google Favicon API (128px)
+      const domain = isKr ? KR_DOMAIN_MAP[item.ticker] : GLOBAL_DOMAIN_MAP[item.ticker];
+      if (domain) {
+        candidates.push(`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`);
+      }
+
+      return candidates;
+    }
+
+    window.handleLogoError = function (imgEl) {
+      try {
+        const urls = JSON.parse(imgEl.dataset.fallbacks || '[]');
+        const nextIdx = Number(imgEl.dataset.idx || 0) + 1;
+        if (nextIdx < urls.length) {
+          imgEl.dataset.idx = String(nextIdx);
+          imgEl.src = urls[nextIdx];
+        } else {
+          imgEl.remove();
+        }
+      } catch (_) {
+        imgEl.remove();
+      }
+    };
+
+    window.handleLogoLoad = function (imgEl) {
+      // Google Favicon 기본 지구본 아이콘(16x16 이하)이면 실패 처리하여 브랜드 이니셜로 폴백
+      if (imgEl.src.includes('google.com/s2/favicons') && imgEl.naturalWidth <= 16) {
+        window.handleLogoError(imgEl);
+        return;
+      }
+      imgEl.classList.add('loaded');
+      if (imgEl.src.includes('static.toss.im')) {
+        imgEl.classList.add('full');
+        if (imgEl.parentElement) imgEl.parentElement.classList.add('has-full');
+      }
+      const fallback = imgEl.parentElement && imgEl.parentElement.querySelector('.logo-fallback');
+      if (fallback) fallback.style.display = 'none';
+    };
+
+    function renderCompanyLogo(item, isKr, sizeClass = '') {
+      const candidates = getLogoCandidates(item, isKr);
+      const [bg, fg] = getAvatarColor(item.name);
+      const initial = item.name.replace(/[^가-힣a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || item.name.slice(0, 2);
+
+      return `
+        <div class="logo-avatar ${sizeClass}">
+          <span class="logo-fallback" style="background:${bg};color:${fg};">${initial}</span>
+          <img
+            src="${candidates[0]}"
+            alt="${item.name} 로고"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            data-idx="0"
+            data-fallbacks='${JSON.stringify(candidates)}'
+            onload="handleLogoLoad(this)"
+            onerror="handleLogoError(this)"
+          />
+        </div>`;
+    }
+
+    // 미니 SVG 스파크라인 (지수 카드용)
+    function buildMiniSparkline(points, color, width = 76, height = 24) {
+      if (!Array.isArray(points) || points.length < 2) return '';
+      const min = Math.min(...points);
+      const max = Math.max(...points);
+      const range = max - min || 1;
+      const stepX = width / (points.length - 1);
+      const coords = points.map((v, i) => {
+        const x = (i * stepX).toFixed(1);
+        const y = (height - 3 - ((v - min) / range) * (height - 6)).toFixed(1);
+        return `${x},${y}`;
+      });
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" class="overflow-visible shrink-0">
+          <polyline points="${coords.join(' ')}" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </svg>`;
+    }
+
+    /**
+     * ============================================================================
+     * 5-2. '어떤 회사인가요?' 쉬운 한 줄 설명 매핑 및 자동 생성기
+     * ============================================================================
+     */
+    const COMPANY_EASY_DESC = {
+      // 한국 주요 대표 기업
+      '005930': '갤럭시 스마트폰과 메모리 반도체·가전을 만드는 대한민국 대표 글로벌 IT 기업이에요.',
+      '005935': '삼성전자의 우선주로, 의결권은 없지만 배당을 조금 더 받을 수 있는 주식이에요.',
+      '000660': 'AI 서버에 들어가는 HBM과 D램·낸드플래시를 만드는 세계적인 메모리 반도체 기업이에요.',
+      '402340': 'SK하이닉스 등을 자회사로 두고 반도체·ICT 분야에 투자하는 SK그룹의 투자 전문 회사예요.',
+      '373220': '전 세계 완성차 업체에 전기차용 배터리를 공급하는 글로벌 대표 2차전지 기업이에요.',
+      '009150': '스마트폰과 전기차에 들어가는 핵심 전자부품(MLCC·카메라모듈)을 만드는 회사예요.',
+      '207940': '글로벌 제약사들의 바이오 의약품을 대신 생산(CDMO)해 주는 세계 최상위 바이오 기업이에요.',
+      '005380': '승용차와 전기차·수소차를 만들어 전 세계에 판매하는 대한민국 대표 완성차 기업이에요.',
+      '032830': '국내 최대 규모의 생명보험사로, 보험과 자산운용 서비스를 제공해요.',
+      '068270': '항체 바이오시밀러 의약품을 개발해 미국과 유럽 등 글로벌 시장에 수출하는 바이오 기업이에요.',
+      '105560': 'KB국민은행·KB증권·KB손해보험 등을 거느린 대한민국 대표 종합 금융그룹이에요.',
+      '028260': '건설(래미안)·상사·패션·리조트(에버랜드) 등 다양한 사업을 운영하는 삼성그룹의 핵심 회사예요.',
+      '034730': '에너지·반도체·통신·바이오 계열사를 총괄하는 SK그룹의 지주회사예요.',
+      '055550': '신한은행·신한카드·신한투자증권 등을 운영하는 국내 대표 금융지주사예요.',
+      '000270': 'EV 시리즈 전기차와 SUV로 전 세계에서 큰 인기를 얻고 있는 글로벌 완성차 기업이에요.',
+      '006400': '전기차용 프리미엄 배터리와 에너지저장장치(ESS)를 생산하는 삼성그룹의 배터리 기업이에요.',
+      '012330': '현대차·기아를 비롯한 글로벌 완성차에 핵심 자동차 부품을 공급하는 회사예요.',
+      '012450': 'K9 자주포·항공기 엔진·우주 발사체 등을 만드는 대한민국 대표 방산·항공우주 기업이에요.',
+      '034020': '원자력·가스터빈·풍력 등 발전소 핵심 설비를 만드는 글로벌 에너지 플랜트 기업이에요.',
+      '086790': '하나은행·하나증권·하나카드 등을 운영하는 국내 주요 종합 금융그룹이에요.',
+      '329180': '친환경 LNG선과 초대형 선박·함정을 건조하는 세계 1위권 조선 기업이에요.',
+      '066570': 'TV·냉장고·세탁기 등 프리미엄 가전과 자동차 전장 부품을 만드는 글로벌 전자 기업이에요.',
+      '035420': '검색·쇼핑·웹툰·클라우드 등 한국인의 일상을 책임지는 국내 최대 IT 플랫폼 기업이에요.',
+      '005490': '철강과 2차전지 핵심 소재 사업을 함께 이끄는 포스코그룹의 지주회사예요.',
+      '196170': '정맥주사를 간편한 피하주사로 바꾸는 플랫폼 기술을 보유한 코스닥 대표 바이오 기업이에요.',
+      '035720': '국민 메신저 카카오톡을 중심으로 결제·모빌리티·콘텐츠 서비스를 운영하는 IT 기업이에요.',
+      '259960': '전 세계적으로 사랑받는 게임 배틀그라운드(PUBG)를 만든 글로벌 게임사예요.',
+      '352820': '방탄소년단(BTS)·세븐틴·뉴진스 등이 소속된 글로벌 K-POP 엔터테인먼트 기업이에요.',
+
+      // 전세계 주요 대표 기업
+      'AAPL': '아이폰·맥북·아이패드와 앱스토어 생태계를 운영하는 세계 최대 소비재 IT 기업이에요.',
+      'NVDA': '챗GPT 같은 인공지능(AI)을 학습·구동하는 핵심 GPU 칩을 독점하다시피 만드는 반도체 기업이에요.',
+      'MSFT': '윈도우·오피스(엑셀/워드)와 클라우드(애저)·AI 서비스를 제공하는 글로벌 소프트웨어 거인이에요.',
+      'GOOGL': '구글 검색·유튜브·안드로이드·구글 클라우드를 운영하는 알파벳 그룹이에요.',
+      'GOOG': '구글 검색·유튜브·안드로이드·구글 클라우드를 운영하는 알파벳 그룹이에요.',
+      'AMZN': '세계 최대 온라인 쇼핑몰이자 글로벌 1위 클라우드 서비스(AWS)를 운영하는 빅테크 기업이에요.',
+      'SPCX': '재사용 로켓과 스타링크 위성 인터넷으로 우주 산업을 이끄는 일론 머스크의 우주 기업이에요.',
+      'ANT': '고성능 AI 모델 클로드(Claude)를 개발하는 글로벌 선도 인공지능 연구 기업이에요.',
+      'AVGO': 'AI 데이터센터용 맞춤형 반도체와 네트워크 칩·기업용 소프트웨어를 공급하는 반도체 강자예요.',
+      'TSM': '애플·엔비디아·AMD의 첨단 반도체를 대신 생산(파운드리)해 주는 세계 1위 반도체 제조사예요.',
+      'META': '인스타그램·페이스북·왓츠앱을 운영하며 AI와 메타버스에 집중 투자하는 소셜미디어 기업이에요.',
+      '2222.SR': '전 세계 원유 생산의 핵심을 담당하는 사우디아라비아의 국영 석유·에너지 기업이에요.',
+      'TSLA': '전기차 시장을 개척했고 자율주행·휴머노이드 로봇·에너지 사업까지 확장하는 혁신 기업이에요.',
+      'LLY': '비만·당뇨 치료제로 전 세계 헬스케어 시장을 선도하는 미국의 글로벌 제약사예요.',
+      'BRK.B': '투자의 전설 워런 버핏이 이끄는 미국의 대표적인 종합 지주·투자 회사예요.',
+      'BRK-B': '투자의 전설 워런 버핏이 이끄는 미국의 대표적인 종합 지주·투자 회사예요.',
+      'WMT': '미국과 전 세계에 초대형 마트를 운영하며 식료품과 생필품을 판매하는 글로벌 1위 유통 기업이에요.',
+      '005930.KS': '갤럭시 스마트폰과 메모리 반도체·가전을 만드는 대한민국 대표 글로벌 IT 기업이에요.',
+      '000660.KS': 'AI 서버에 들어가는 HBM과 D램을 만드는 세계적인 한국 메모리 반도체 기업이에요.',
+      'JPM': '미국 최대 규모의 자산과 네트워크를 보유한 세계적인 투자은행·상업은행이에요.',
+      'V': '전 세계 어디서나 쓰이는 신용·체크카드 결제망을 운영하는 글로벌 1위 결제 네트워크 기업이에요.',
+      '0700.HK': '위챗(WeChat)과 글로벌 인기 게임들을 운영하는 중국 최대 인터넷·콘텐츠 기업이에요.',
+      'NFLX': '전 세계 수억 명의 구독자에게 영화와 드라마를 제공하는 글로벌 1위 OTT 스트리밍 서비스예요.',
+      'MC.PA': '루이비통·디올·티파니 등 수많은 명품 브랜드를 보유한 세계 최대 럭셔리 그룹이에요.',
+      'ASML': '초미세 반도체 생산에 꼭 필요한 극자외선(EUV) 노광장비를 전 세계에서 유일하게 만드는 기업이에요.',
+      'COST': '회원제 창고형 할인 매장으로 전 세계 소비자들의 큰 사랑을 받는 유통 기업이에요.',
+      'TM': '하이브리드차와 높은 내구성으로 전 세계 판매량 최상위를 지키는 일본 대표 완성차 기업이에요.',
+      'BABA': '타오바오·알리익스프레스 등 전자상거래와 클라우드 사업을 운영하는 중국 대표 빅테크 기업이에요.',
+    };
+
+    function getCompanyEasyDesc(stock, isKr) {
+      if (COMPANY_EASY_DESC[stock.ticker]) {
+        return COMPANY_EASY_DESC[stock.ticker];
+      }
+      if (isKr) {
+        return `${stock.sector} 분야에서 활약하며 ${stock.market} 시장 시가총액 ${stock.rank}위에 오른 대한민국 대표 상장사예요.`;
+      }
+      return `${stock.country}을(를) 대표하는 ${stock.sector} 분야의 글로벌 상장사로, 전세계 시가총액 ${stock.rank}위 기업이에요.`;
+    }
+
+    /**
+     * ============================================================================
+     * 6. 메인 화면 렌더링 (탭, 지수 카드, 필터 칩, 시총 TOP 100 리스트)
+     * ============================================================================
+     */
+    function renderTabs() {
+      const isKr = state.tab === 'kr';
+      const indicator = document.getElementById('tab-indicator');
+      const tabKr = document.getElementById('tab-kr');
+      const tabGlobal = document.getElementById('tab-global');
+      const btnCurrency = document.getElementById('btn-currency-toggle');
+
+      indicator.style.transform = isKr ? 'translateX(0%)' : 'translateX(100%)';
+
+      tabKr.className = isKr
+        ? 'relative z-10 py-2.5 text-[14.5px] font-bold text-tds-text rounded-[11px] transition-colors'
+        : 'relative z-10 py-2.5 text-[14.5px] font-semibold text-tds-sub rounded-[11px] transition-colors';
+
+      tabGlobal.className = !isKr
+        ? 'relative z-10 py-2.5 text-[14.5px] font-bold text-tds-text rounded-[11px] transition-colors'
+        : 'relative z-10 py-2.5 text-[14.5px] font-semibold text-tds-sub rounded-[11px] transition-colors';
+
+      if (isKr) {
+        btnCurrency.classList.add('hidden');
+      } else {
+        btnCurrency.classList.remove('hidden');
+        btnCurrency.textContent = state.currency === 'USD' ? '$ 달러' : '₩ 원화';
+      }
+    }
+
+    function renderIndexCards() {
+      if (!state.snapshot) return;
+      const container = document.getElementById('index-cards-section');
+      const indices = state.snapshot.indices || MARKET_INDICES;
+
+      if (state.tab === 'kr') {
+        const cardsHtml = indices.kr.map((idx) => {
+          const isUp = idx.pct > 0;
+          const isDown = idx.pct < 0;
+          const color = isUp ? '#F04452' : (isDown ? '#3182F6' : '#8B95A1');
+          const textClass = isUp ? 'text-tds-red' : (isDown ? 'text-tds-blue' : 'text-tds-muted');
+          const pctText = `${idx.pct > 0 ? '+' : ''}${idx.pct.toFixed(2)}%`;
+
+          return `
+            <div class="bg-white rounded-[18px] p-3.5 shadow-[0_2px_12px_rgba(25,31,40,0.04)]">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[13px] font-bold text-tds-text">${idx.name}</span>
+                <span class="text-[10.5px] font-semibold text-tds-muted">${idx.sub}</span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[17px] font-extrabold text-tds-text tracking-tight tabular-nums leading-tight">${idx.value}</div>
+                  <div class="text-[11.5px] font-bold ${textClass} tabular-nums mt-0.5">${idx.diff} (${pctText})</div>
+                </div>
+                ${buildMiniSparkline(idx.points, color, 58, 22)}
+              </div>
+            </div>`;
+        }).join('');
+
+        container.innerHTML = `<div class="grid grid-cols-2 gap-2.5">${cardsHtml}</div>`;
+      } else {
+        const cardsHtml = indices.global.map((idx) => {
+          const isUp = idx.pct > 0;
+          const isDown = idx.pct < 0;
+          const color = isUp ? '#F04452' : (isDown ? '#3182F6' : '#8B95A1');
+          const textClass = isUp ? 'text-tds-red' : (isDown ? 'text-tds-blue' : 'text-tds-muted');
+          const pctText = `${idx.pct > 0 ? '+' : ''}${idx.pct.toFixed(2)}%`;
+
+          return `
+            <div class="bg-white rounded-[16px] px-3 py-3 shadow-[0_2px_12px_rgba(25,31,40,0.04)] flex flex-col justify-between">
+              <div class="text-[12px] font-bold text-tds-sub truncate">${idx.name}</div>
+              <div class="text-[14.5px] font-extrabold text-tds-text tracking-tight tabular-nums mt-1 leading-tight">${idx.value}</div>
+              <div class="flex items-center justify-between gap-1 mt-1.5">
+                <span class="text-[11.5px] font-bold ${textClass} tabular-nums">${pctText}</span>
+                ${buildMiniSparkline(idx.points, color, 38, 14)}
+              </div>
+            </div>`;
+        }).join('');
+
+        container.innerHTML = `<div class="grid grid-cols-3 gap-2">${cardsHtml}</div>`;
+      }
+    }
+
+    function renderFilterChips() {
+      if (!state.snapshot) return;
+      const isKr = state.tab === 'kr';
+      const list = isKr ? state.snapshot.kr : state.snapshot.global;
+      const sectors = Array.from(new Set(list.map((s) => s.sector).filter(Boolean)));
+      const favCount = list.filter((s) => state.favorites.has(s.id)).length;
+
+      const chips = [
+        { key: 'ALL', label: '전체' },
+        { key: 'FAV', label: favCount > 0 ? `★ 관심종목 ${favCount}` : '★ 관심종목' },
+      ];
+
+      if (!isKr) {
+        chips.push({ key: 'KR_ONLY', label: '🇰🇷 한국 기업' });
+      }
+
+      sectors.forEach((sec) => chips.push({ key: sec, label: sec }));
+
+      const html = chips.map((chip) => {
+        const active = state.filter === chip.key;
+        const cls = active
+          ? 'bg-tds-text text-white font-bold'
+          : 'bg-tds-chip text-tds-sub font-semibold active:bg-tds-border/70';
+        return `
+          <button
+            type="button"
+            data-filter="${chip.key}"
+            class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-[12.5px] transition ${cls}"
+          >
+            ${chip.label}
+          </button>`;
+      }).join('');
+
+      document.getElementById('filter-chips').innerHTML = html;
+    }
+
+    function renderRankingList() {
+      if (!state.snapshot) return;
+      const isKr = state.tab === 'kr';
+      const source = isKr ? state.snapshot.kr : state.snapshot.global;
+      const q = state.query.trim().toLowerCase();
+
+      const filtered = source.filter((item) => {
+        if (state.filter === 'FAV' && !state.favorites.has(item.id)) return false;
+        if (state.filter === 'KR_ONLY' && item.country !== '한국') return false;
+        if (!['ALL', 'FAV', 'KR_ONLY'].includes(state.filter) && item.sector !== state.filter) return false;
+
+        if (q) {
+          const hay = `${item.name} ${item.ticker} ${item.sector} ${item.market || ''} ${item.country || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const titleEl = document.getElementById('list-header-title');
+      const countEl = document.getElementById('list-count-badge');
+      const listEl = document.getElementById('ranking-list');
+
+      if (state.filter === 'FAV') {
+        titleEl.textContent = '관심종목 시가총액 순위';
+      } else if (state.filter === 'KR_ONLY') {
+        titleEl.textContent = '전세계 TOP 100 내 한국 기업';
+      } else if (state.filter !== 'ALL') {
+        titleEl.textContent = `${state.filter} 시가총액 순위`;
+      } else {
+        titleEl.textContent = isKr ? '한국 시가총액 TOP 100' : '전세계 시가총액 TOP 100';
+      }
+      countEl.textContent = `${filtered.length}종목`;
+
+      if (filtered.length === 0) {
+        const emptyMsg = state.filter === 'FAV'
+          ? '아직 저장한 관심종목이 없어요.\n종목을 눌러 ★ 관심종목으로 저장해 보세요.'
+          : '검색 조건에 맞는 종목이 없어요.';
+        listEl.innerHTML = `
+          <div class="py-14 px-6 text-center">
+            <div class="text-[14px] font-semibold text-tds-muted whitespace-pre-line leading-relaxed">${emptyMsg}</div>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const isFav = state.favorites.has(item.id);
+        const rankClass = item.rank <= 3
+          ? 'text-tds-blue font-extrabold'
+          : 'text-tds-sub font-bold';
+
+        const mcapText = isKr
+          ? formatKrMcap(item.mcapEok)
+          : formatGlobalMcap(item.mcapB, state.currency);
+
+        const isUp = item.change > 0;
+        const isDown = item.change < 0;
+        const changeClass = isUp ? 'text-tds-red' : (isDown ? 'text-tds-blue' : 'text-tds-muted');
+        const hasChange = typeof item.change === 'number' && Number.isFinite(item.change);
+        const changeText = hasChange ? `${isUp ? '+' : ''}${item.change.toFixed(2)}%` : '–';
+
+        const subMeta = isKr
+          ? `${item.ticker} · ${item.market} · ${item.sector}`
+          : `${item.flag} ${item.ticker} · ${item.sector}`;
+
+        return `
+          <button
+            type="button"
+            data-stock-id="${item.id}"
+            class="stock-row w-full px-4 py-3.5 flex items-center gap-3 text-left bg-white hover:bg-tds-bg/45 active:bg-tds-bg transition"
+          >
+            <div class="w-6 text-center text-[13.5px] ${rankClass} tabular-nums shrink-0">${item.rank}</div>
+            ${renderCompanyLogo(item, isKr)}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="text-[14.5px] font-bold text-tds-text truncate">${item.name}</span>
+                ${isFav ? '<span class="text-tds-blue text-[12px] shrink-0">★</span>' : ''}
+              </div>
+              <div class="text-[12px] font-medium text-tds-muted truncate mt-0.5 tabular-nums">${subMeta}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[14.5px] font-bold text-tds-text tabular-nums">${mcapText}</div>
+              <div class="text-[12px] font-semibold ${changeClass} tabular-nums mt-0.5">${changeText}</div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderIndexCards();
+      renderFilterChips();
+      renderRankingList();
+    }
+
+    /**
+     * ============================================================================
+     * 7. 초간단·직관적 종목 상세 바텀시트
+     * ============================================================================
+     */
+    function openDetailSheet(stockId) {
+      const isKr = stockId.startsWith('KR_');
+      const list = isKr ? state.snapshot.kr : state.snapshot.global;
+      const stock = list.find(s => s.id === stockId);
+      if (!stock) return;
+
+      state.selectedStock = stock;
+      renderDetailSheet(stock);
+      document.getElementById('detail-sheet-backdrop').classList.add('open');
+    }
+
+    function closeDetailSheet() {
+      document.getElementById('detail-sheet-backdrop').classList.remove('open');
+      state.selectedStock = null;
+    }
+
+    function renderDetailSheet(stock) {
+      const isKr = stock.id.startsWith('KR_');
+      const isFav = state.favorites.has(stock.id);
+
+      // 1) 상단 짧은 배지
+      const shortBadge = isKr
+        ? `한국 ${stock.rank}위 · ${stock.sector}`
+        : `${stock.flag} ${stock.country} · 세계 ${stock.rank}위 · ${stock.sector}`;
+
+      // 2) 시가총액 메인 표기 & 보조 표기
+      const mainMcapText = isKr
+        ? formatKrMcapFull(stock.mcapEok)
+        : (state.currency === 'USD'
+            ? formatGlobalMcap(stock.mcapB, 'USD')
+            : formatGlobalKrwApprox(stock.mcapB));
+
+      const subMcapText = isKr
+        ? ''
+        : (state.currency === 'USD'
+            ? formatGlobalKrwApprox(stock.mcapB)
+            : formatGlobalMcap(stock.mcapB, 'USD'));
+
+      // 친절한 한글 등락률 문구
+      let changeSentence = '오늘 가격 변동이 없어요';
+      let changeClass = 'text-tds-muted';
+      if (typeof stock.change !== 'number' || !Number.isFinite(stock.change)) {
+        changeSentence = '오늘 등락률 정보가 없어요';
+      } else if (stock.change > 0) {
+        changeSentence = `오늘 +${stock.change.toFixed(2)}% 올랐어요`;
+        changeClass = 'text-tds-red';
+      } else if (stock.change < 0) {
+        changeSentence = `오늘 ${stock.change.toFixed(2)}% 내렸어요`;
+        changeClass = 'text-tds-blue';
+      }
+
+      // 3) 한 줄 회사 소개
+      const easyDesc = getCompanyEasyDesc(stock, isKr);
+
+      // 4) 삼성전자 대비 직관적 규모 비교 (딱 1개의 문장 + 심플한 가로 비율 바 1개)
+      const samsungStock = state.snapshot.kr.find(s => s.ticker === '005930') || state.snapshot.kr[0];
+      const samsungMcapEok = samsungStock ? samsungStock.mcapEok : 12245000;
+      const stockMcapEok = isKr ? stock.mcapEok : (stock.mcapB * currentUsdToKrw * 10);
+      const ratioToSamsung = stockMcapEok / samsungMcapEok;
+
+      let compareTitle = '';
+      let compareSub = '';
+      let barPct = 100;
+
+      if (stock.ticker === '005930') {
+        compareTitle = '대한민국 대표 시총 대장주예요';
+        compareSub = `한국 ${stock.rank}위 기업`;
+        barPct = 100;
+      } else if (stock.ticker === '005930.KS') {
+        compareTitle = '한국 대표이자 전세계 TOP 100 기업이에요';
+        compareSub = '대한민국 대표 글로벌 기업';
+        barPct = 100;
+      } else if (isKr) {
+        if (ratioToSamsung >= 1.05) {
+          compareTitle = `삼성전자보다 약 ${ratioToSamsung.toFixed(1)}배 큰 회사예요`;
+          compareSub = '삼성전자 대비';
+          barPct = 100;
+        } else {
+          const pct = Math.max(0.1, ratioToSamsung * 100);
+          const pctText = pct >= 10 ? Math.round(pct) : pct.toFixed(1);
+          compareTitle = `삼성전자의 약 ${pctText}% 크기예요`;
+          compareSub = '삼성전자 대비';
+          barPct = Math.min(100, Math.max(4, pct));
+        }
+      } else {
+        if (ratioToSamsung >= 1.05) {
+          compareTitle = `삼성전자보다 약 ${ratioToSamsung.toFixed(1)}배 큰 회사예요`;
+          compareSub = '삼성전자 대비';
+          barPct = Math.min(100, Math.max(18, (ratioToSamsung / 5.5) * 100));
+        } else if (ratioToSamsung >= 0.95) {
+          compareTitle = '삼성전자와 비슷한 규모의 회사예요';
+          compareSub = '삼성전자 대비';
+          barPct = 50;
+        } else {
+          const pct = Math.max(1, Math.round(ratioToSamsung * 100));
+          compareTitle = `삼성전자의 약 ${pct}% 크기예요`;
+          compareSub = '삼성전자 대비';
+          barPct = Math.min(100, Math.max(5, pct));
+        }
+      }
+
+      // 5) 핵심 정보 3칸 미니 카드 데이터
+      const rankLabel = isKr ? `한국 ${stock.rank}위` : `세계 ${stock.rank}위`;
+      const codeLabel = isKr ? `${stock.ticker} · ${stock.market}` : `${stock.ticker} · ${stock.country}`;
+
+      // 6) 공유 텍스트 & 버튼 스타일
+      const shareText = `[오늘의 시총] ${stock.name} (${rankLabel}) · 시가총액 ${mainMcapText} (${changeSentence}) intoss://mcap/stock/${stock.ticker}`;
+      const favBtnClass = isFav
+        ? 'bg-tds-blueSoft text-tds-blue'
+        : 'bg-tds-blue text-white';
+      const favBtnLabel = isFav ? '★ 관심종목 저장됨' : '★ 관심종목 저장';
+
+      const largeLogoHtml = renderCompanyLogo(stock, isKr, 'lg');
+
+      document.getElementById('detail-sheet-content').innerHTML = `
+        <!-- 1. 상단 헤더: 48x48 로고 + 기업명 + 짧은 배지 + 우측 닫기(✕) -->
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3 min-w-0">
+            ${largeLogoHtml}
+            <div class="min-w-0">
+              <div class="inline-flex items-center px-2 py-0.5 rounded-[7px] bg-tds-blueSoft text-tds-blue text-[11.5px] font-bold mb-1">
+                ${shortBadge}
+              </div>
+              <h2 class="text-[20px] font-extrabold text-tds-text tracking-tight leading-snug truncate">${stock.name}</h2>
+            </div>
+          </div>
+          <button id="btn-close-detail" aria-label="닫기" class="w-9 h-9 rounded-full bg-tds-bg flex items-center justify-center text-tds-sub active:bg-tds-border/70 transition shrink-0">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 2. 시가총액 한눈에 보기 영역 -->
+        <div class="mb-4">
+          <div class="text-[12.5px] font-semibold text-tds-muted mb-0.5">시가총액</div>
+          <div class="text-[27px] font-extrabold text-tds-text tracking-tight leading-tight tabular-nums">
+            ${mainMcapText}
+          </div>
+          ${subMcapText ? `<div class="text-[13.5px] font-semibold text-tds-sub tabular-nums mt-0.5">${subMcapText}</div>` : ''}
+          <div class="text-[14px] font-bold ${changeClass} mt-1.5 tabular-nums">
+            ${changeSentence}
+          </div>
+        </div>
+
+        <!-- 3. '어떤 회사인가요?' 한 줄 설명 카드 -->
+        <div class="bg-tds-bg/80 rounded-[16px] p-3.5 mb-3">
+          <div class="text-[12px] font-bold text-tds-muted mb-1">어떤 회사인가요?</div>
+          <p class="text-[13.5px] font-medium text-tds-text leading-relaxed">${easyDesc}</p>
+        </div>
+
+        <!-- 4. '규모가 어느 정도냐면요' 직관적 비교 카드 1개 -->
+        <div class="bg-tds-bg/80 rounded-[16px] p-3.5 mb-3">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[12px] font-bold text-tds-muted">규모가 어느 정도냐면요</span>
+            <span class="text-[11px] font-semibold text-tds-muted">${compareSub}</span>
+          </div>
+          <div class="text-[14.5px] font-bold text-tds-text mb-2.5">${compareTitle}</div>
+          <div class="w-full h-2.5 bg-tds-border/80 rounded-full overflow-hidden">
+            <div class="h-full bg-tds-blue rounded-full transition-all duration-300" style="width:${barPct}%"></div>
+          </div>
+        </div>
+
+        <!-- 5. 핵심 정보 3칸 미니 카드 -->
+        <div class="grid grid-cols-3 gap-2 mb-5">
+          <div class="bg-tds-bg/80 rounded-[14px] px-2.5 py-2.5 text-center">
+            <div class="text-[11px] font-semibold text-tds-muted mb-0.5">순위</div>
+            <div class="text-[13px] font-bold text-tds-text tabular-nums truncate">${rankLabel}</div>
+          </div>
+          <div class="bg-tds-bg/80 rounded-[14px] px-2.5 py-2.5 text-center">
+            <div class="text-[11px] font-semibold text-tds-muted mb-0.5">분야</div>
+            <div class="text-[13px] font-bold text-tds-text truncate">${stock.sector}</div>
+          </div>
+          <div class="bg-tds-bg/80 rounded-[14px] px-2.5 py-2.5 text-center">
+            <div class="text-[11px] font-semibold text-tds-muted mb-0.5">종목코드</div>
+            <div class="text-[12.5px] font-bold text-tds-text tabular-nums truncate">${codeLabel}</div>
+          </div>
+        </div>
+
+        <!-- 6. 하단 버튼 2개 (가로 배치: 관심종목 저장 + 공유) -->
+        <div class="flex items-center gap-2.5">
+          <button id="btn-sheet-fav" class="flex-1 py-3.5 rounded-[15px] ${favBtnClass} text-[14.5px] font-bold active:opacity-85 transition">
+            ${favBtnLabel}
+          </button>
+          <button id="btn-share-stock" class="px-5 py-3.5 rounded-[15px] bg-tds-bg text-tds-sub text-[14.5px] font-bold active:opacity-80 transition shrink-0">
+            공유
+          </button>
+        </div>
+      `;
+
+      document.getElementById('btn-close-detail').addEventListener('click', closeDetailSheet);
+      document.getElementById('btn-sheet-fav').addEventListener('click', () => toggleFavorite(stock.id));
+      document.getElementById('btn-share-stock').addEventListener('click', () => {
+        copyToClipboard(shareText, '종목 요약과 링크가 복사되었어요');
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 8. 클립보드 복사 및 토스트
+     * ============================================================================
+     */
+    function copyToClipboard(text, customMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(customMsg || `링크가 복사되었어요 (${text})`);
+      } catch (_) {
+        showToast('복사에 실패했어요');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('tds-toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /**
+     * ============================================================================
+     * 9. 이벤트 바인딩 및 앱 초기화
+     * ============================================================================
+     */
+    function bindEvents() {
+      const scrollEl = document.getElementById('scroll-container');
+      const btnTop = document.getElementById('btn-scroll-top');
+
+      // 탭 전환
+      document.getElementById('tab-kr').addEventListener('click', () => {
+        if (state.tab === 'kr') return;
+        state.tab = 'kr';
+        state.filter = 'ALL';
+        scrollEl.scrollTop = 0;
+        renderAll();
+      });
+
+      document.getElementById('tab-global').addEventListener('click', () => {
+        if (state.tab === 'global') return;
+        state.tab = 'global';
+        state.filter = 'ALL';
+        scrollEl.scrollTop = 0;
+        renderAll();
+      });
+
+      // 통화 전환 토글
+      document.getElementById('btn-currency-toggle').addEventListener('click', () => {
+        state.currency = state.currency === 'USD' ? 'KRW' : 'USD';
+        renderTabs();
+        renderRankingList();
+        showToast(state.currency === 'USD' ? '달러($) 기준으로 표시해요' : '원화(₩) 기준으로 환산해 표시해요');
+      });
+
+      // 검색창
+      const searchInput = document.getElementById('search-input');
+      const btnClear = document.getElementById('btn-clear-search');
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        btnClear.classList.toggle('hidden', !state.query);
+        renderRankingList();
+      });
+      btnClear.addEventListener('click', () => {
+        state.query = '';
+        searchInput.value = '';
+        btnClear.classList.add('hidden');
+        renderRankingList();
+      });
+
+      // 필터 칩 (이벤트 위임)
+      document.getElementById('filter-chips').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter');
+        renderFilterChips();
+        renderRankingList();
+      });
+
+      // 종목 리스트 클릭 (이벤트 위임)
+      document.getElementById('ranking-list').addEventListener('click', (e) => {
+        const row = e.target.closest('.stock-row');
+        if (!row) return;
+        openDetailSheet(row.getAttribute('data-stock-id'));
+      });
+
+      // 상세 바텀시트 배경 클릭 닫기
+      document.getElementById('detail-sheet-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'detail-sheet-backdrop') closeDetailSheet();
+      });
+
+      // ESC 키로 열려있는 바텀시트 닫기
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetailSheet();
+          document.getElementById('more-sheet-backdrop').classList.remove('open');
+        }
+      });
+
+      // 상단 더보기(⋯) & 닫기(✕)
+      const moreBackdrop = document.getElementById('more-sheet-backdrop');
+      document.getElementById('btn-more').addEventListener('click', () => {
+        document.getElementById('more-fav-count').textContent = `${state.favorites.size}개`;
+        moreBackdrop.classList.add('open');
+      });
+      document.getElementById('btn-more-close').addEventListener('click', () => {
+        moreBackdrop.classList.remove('open');
+      });
+      moreBackdrop.addEventListener('click', (e) => {
+        if (e.target.id === 'more-sheet-backdrop') moreBackdrop.classList.remove('open');
+      });
+      document.getElementById('btn-more-fav').addEventListener('click', () => {
+        moreBackdrop.classList.remove('open');
+        state.filter = 'FAV';
+        renderFilterChips();
+        renderRankingList();
+      });
+      document.getElementById('btn-more-share').addEventListener('click', () => {
+        moreBackdrop.classList.remove('open');
+        copyToClipboard('intoss://mcap');
+      });
+      document.getElementById('btn-close').addEventListener('click', () => {
+        showToast('토스 홈으로 이동합니다');
+      });
+
+      // 맨 위로(↑) 플로팅 버튼
+      scrollEl.addEventListener('scroll', () => {
+        btnTop.classList.toggle('hidden', scrollEl.scrollTop < 280);
+      }, { passive: true });
+      btnTop.addEventListener('click', () => {
+        scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
     function init() {
       loadFavorites();
       bindEvents();
-      const handleSnapshot = (snapshot) => {
-        state.snapshot = snapshot;
-        renderAll();
-      };
       // 백그라운드 하루 1회 동기화 엔진 시작 (UI 갱신 시간 표시 없음)
-      DailyMarketSyncEngine.sync(handleSnapshot);
-      DailyMarketSyncEngine.bindOnlineRetry(handleSnapshot);
+      DailyMarketSyncEngine.sync((snapshot) => {
+        state.snapshot = snapshot;
+        if (typeof snapshot.usdToKrw === 'number' && Number.isFinite(snapshot.usdToKrw) && snapshot.usdToKrw > 500) {
+          currentUsdToKrw = snapshot.usdToKrw;
+        }
+        renderAll();
+      });
     }
 
     window.addEventListener('DOMContentLoaded', init);
