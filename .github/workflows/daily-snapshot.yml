@@ -3,7 +3,7 @@ name: Daily Market Cap Snapshot Update
 on:
   schedule:
     # 매일 UTC 23:30 = 한국시간(KST) 오전 08:30 자동 실행 (미국장 마감 반영)
-    - cron: '30 23 * * *'
+    - cron: '17 22 * * *'
   # GitHub Actions 탭에서 'Run workflow' 버튼으로 언제든 수동 실행 가능
   workflow_dispatch:
 
