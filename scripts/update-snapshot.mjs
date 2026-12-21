@@ -13,6 +13,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const OUTPUT_PATH = path.resolve(process.cwd(), 'snapshot.json');
 
@@ -146,8 +147,13 @@ async function fetchUsIndex(symbol, id, name) {
   );
 
   const current = meta.regularMarketPrice || closes[closes.length - 1] || 0;
-  const prevClose = meta.chartPreviousClose || meta.previousClose || closes[closes.length - 2] || current;
-  const pct = prevClose > 0 ? ((current - prevClose) / prevClose) * 100 : 0;
+  // range=1mo 의 chartPreviousClose는 '한 달 전 종가'라서 쓰면 안 됨 → 일봉 기준 전일 종가 사용
+  const last = closes[closes.length - 1];
+  const prevClose = closes.length >= 2
+    ? (Math.abs(last - current) / current < 0.0005 ? closes[closes.length - 2] : last)
+    : current;
+  const diffVal = current - prevClose;
+  const pct = prevClose > 0 ? (diffVal / prevClose) * 100 : 0;
   const points = closes.slice(-7).map((n) => Number(n.toFixed(2)));
 
   return {
@@ -157,6 +163,7 @@ async function fetchUsIndex(symbol, id, name) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }),
+    diff: `${diffVal > 0 ? '+' : ''}${diffVal.toFixed(2)}`,
     pct: Number(pct.toFixed(2)),
     points: points.length >= 2 ? points : [current, current],
   };
@@ -165,7 +172,7 @@ async function fetchUsIndex(symbol, id, name) {
 /**
  * 한국 주요 종목 섹터 매핑 (신규 진입 종목은 기본 '코스피'/'코스닥' 업종으로 자동 분류)
  */
-const KR_SECTOR_MAP = {
+export const KR_SECTOR_MAP = {
   '005930': '반도체', '005935': '반도체', '000660': '반도체', '042700': '반도체', '058470': '반도체',
   '403870': '반도체', '039030': '반도체', '373220': '2차전지', '006400': '2차전지', '003670': '2차전지',
   '247540': '2차전지', '086520': '2차전지', '207940': '바이오', '068270': '바이오', '196170': '바이오',
@@ -188,8 +195,19 @@ const KR_SECTOR_MAP = {
   '352820': '게임·엔터', '036570': '게임·엔터', '251270': '게임·엔터', '035900': '게임·엔터',
   '277810': '로봇·기계', '454910': '로봇·기계', '033780': '소비재·유통', '090430': '소비재·유통',
   '003230': '소비재·유통', '021240': '소비재·유통', '271560': '소비재·유통', '097950': '소비재·유통',
-  '004370': '소비재·유통', '192820': '소비재·유통',
+  '004370': '소비재·유통', '192820': '소비재·유통', '278470': '소비재·유통',
+  '028050': '건설', '000720': '건설', '307950': 'IT·플랫폼', '064400': 'IT·플랫폼',
+  '180640': '지주·상사', '047050': '지주·상사', '0126Z0': '바이오', '326030': '바이오',
+  '128940': '바이오', '161390': '자동차', '036930': '반도체', '000500': '전력·에너지',
 };
+
+/** ETF·ETN·스팩 등 '회사'가 아닌 상품 제외 */
+const FUND_NAME_RE = /^(KODEX|TIGER|RISE|KBSTAR|ACE|SOL|PLUS|HANARO|KOSEF|ARIRANG|TIMEFOLIO|KIWOOM|WON|1Q|BNK|TRUSTON|HK|UNICORN|마이다스|에셋플러스|파워|히어로즈|흥국|DAISHIN343|ITF|KoAct|VITA|FOCUS|TREX)\s|ETN|스팩/;
+function isFundLike(item) {
+  const type = String(item.stockEndType || '').toLowerCase();
+  if (type && type !== 'stock') return true;
+  return FUND_NAME_RE.test(String(item.stockName || '').trim());
+}
 
 /**
  * 4. 한국 시가총액 TOP 100 수집 (코스피 + 코스닥 통합 정렬)
@@ -197,14 +215,16 @@ const KR_SECTOR_MAP = {
 async function fetchKrTop100(prevKr = []) {
   const prevSectorByCode = new Map(prevKr.map((s) => [s.ticker, s.sector]));
 
-  const [kospi1, kospi2, kosdaq1] = await Promise.all([
+  // ETF·ETN이 상위권을 차지하므로 넉넉히 받아온 뒤 걸러냄
+  const [kospi1, kospi2, kospi3, kosdaq1] = await Promise.all([
     fetchJson('https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=1&pageSize=60'),
     fetchJson('https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=2&pageSize=60'),
-    fetchJson('https://m.stock.naver.com/api/stocks/marketValue/KOSDAQ?page=1&pageSize=40'),
+    fetchJson('https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=3&pageSize=60'),
+    fetchJson('https://m.stock.naver.com/api/stocks/marketValue/KOSDAQ?page=1&pageSize=60'),
   ]);
 
   const parseMarket = (list, marketName) =>
-    (list?.stocks || []).map((item) => {
+    (list?.stocks || []).filter((item) => !isFundLike(item)).map((item) => {
       const code = String(item.itemCode || '').trim();
       const mcapEok = Math.round(toNum(item.marketValue, 0));
       const change = Number(toNum(item.fluctuationsRatio, 0).toFixed(2));
@@ -222,6 +242,7 @@ async function fetchKrTop100(prevKr = []) {
   const merged = [
     ...parseMarket(kospi1, '코스피'),
     ...parseMarket(kospi2, '코스피'),
+    ...parseMarket(kospi3, '코스피'),
     ...parseMarket(kosdaq1, '코스닥'),
   ].filter((item) => item.ticker && item.mcapEok > 0);
 
@@ -274,6 +295,34 @@ const COUNTRY_MAP = {
   'Mexico': ['🇲🇽', '멕시코'],
   'UAE': ['🇦🇪', 'UAE'],
   'United Arab Emirates': ['🇦🇪', 'UAE'],
+};
+
+/** 전세계 TOP 100 섹터 매핑 (없으면 이전 값 → '기타') */
+export const GLOBAL_SECTOR_MAP = {
+  AAPL: '빅테크', GOOG: '빅테크', GOOGL: '빅테크', MSFT: '빅테크', AMZN: '빅테크', META: '빅테크',
+  TCEHY: '빅테크', BABA: '빅테크',
+  NVDA: '반도체', AVGO: '반도체', TSM: '반도체', MU: '반도체', '005930.KS': '반도체', AMD: '반도체',
+  '000660.KS': '반도체', ASML: '반도체', '688825.SS': '반도체', INTC: '반도체', TXN: '반도체',
+  AMAT: '반도체', LRCX: '반도체', ARM: '반도체', KLAC: '반도체', '2454.TW': '반도체', QCOM: '반도체',
+  ANT: 'IT·소프트웨어', PLTR: 'IT·소프트웨어', PANW: 'IT·소프트웨어', ORCL: 'IT·소프트웨어',
+  CRWD: 'IT·소프트웨어', IBM: 'IT·소프트웨어', SAP: 'IT·소프트웨어', SHOP: 'IT·소프트웨어', CRM: 'IT·소프트웨어',
+  CSCO: 'IT·하드웨어', ANET: 'IT·하드웨어', DELL: 'IT·하드웨어', APH: 'IT·하드웨어',
+  'BRK-B': '금융', JPM: '금융', V: '금융', MA: '금융', '601939.SS': '금융', '601288.SS': '금융',
+  '1398.HK': '금융', '601988.SS': '금융', BAC: '금융', MS: '금융', HSBC: '금융', RY: '금융', GS: '금융',
+  WFC: '금융', MUFG: '금융', AXP: '금융', 'ALV.DE': '금융', C: '금융',
+  LLY: '헬스케어', JNJ: '헬스케어', ABBV: '헬스케어', 'RO.SW': '헬스케어', MRK: '헬스케어', UNH: '헬스케어',
+  NVS: '헬스케어', AZN: '헬스케어', TMO: '헬스케어', AMGN: '헬스케어', GILD: '헬스케어', ABT: '헬스케어',
+  NVO: '헬스케어',
+  '2222.SR': '에너지', XOM: '에너지', CVX: '에너지', SHEL: '에너지', '0857.HK': '에너지', 'RELIANCE.NS': '에너지',
+  WMT: '소비재·유통', COST: '소비재·유통', PG: '소비재·유통', KO: '소비재·유통', HD: '소비재·유통',
+  '600519.SS': '소비재·유통', PM: '소비재·유통', 'OR.PA': '소비재·유통', 'NESN.SW': '소비재·유통',
+  MCD: '소비재·유통', 'ITX.MC': '소비재·유통', 'MC.PA': '소비재·유통', PEP: '소비재·유통',
+  TSLA: '자동차', TM: '자동차',
+  SPCX: '산업재', GE: '산업재', RTX: '산업재', CAT: '산업재', GEV: '산업재', 'SIE.DE': '산업재',
+  'IHC.AE': '산업재',
+  NFLX: '통신·미디어', DIS: '통신·미디어', '0941.HK': '통신·미디어', VZ: '통신·미디어', TMUS: '통신·미디어',
+  LIN: '소재', BHP: '소재',
+  WELL: '부동산',
 };
 
 /** 간단한 CSV 한 줄 파서 (쌍따옴표 내 쉼표 안전 처리) */
@@ -330,12 +379,50 @@ async function fetchGlobalChangesMap() {
   return changeMap;
 }
 
+/** 동시 실행 개수 제한 map */
+async function mapLimit(list, limit, fn) {
+  let i = 0;
+  const workers = Array.from({ length: Math.min(limit, list.length) }, async () => {
+    while (i < list.length) {
+      const item = list[i++];
+      try { await fn(item); } catch { /* 개별 실패 무시 */ }
+    }
+  });
+  await Promise.all(workers);
+}
+
+/**
+ * Yahoo 일봉으로 전일 대비 등락률(%) 계산
+ * - 주식(EQUITY)이 아니면 null (예: 비상장사 티커가 다른 ETF와 겹치는 경우)
+ * - USD 상장 종목은 CSV 가격과 ±20% 이상 차이 나면 다른 종목으로 보고 null
+ */
+async function fetchYahooDailyChange(ticker, priceUsd) {
+  try {
+    const data = await fetchJson(
+      `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=5d`
+    );
+    const result = data?.chart?.result?.[0];
+    const meta = result?.meta;
+    if (!meta || (meta.instrumentType && meta.instrumentType !== 'EQUITY')) return null;
+    const current = meta.regularMarketPrice;
+    if (meta.currency === 'USD' && priceUsd > 0 && Math.abs(current - priceUsd) / priceUsd > 0.2) return null;
+    const closes = (result.indicators?.quote?.[0]?.close || []).filter((v) => Number.isFinite(v));
+    if (!current || closes.length < 2) return null;
+    const last = closes[closes.length - 1];
+    const prev = Math.abs(last - current) / current < 0.0005 ? closes[closes.length - 2] : last;
+    return prev > 0 ? Number((((current - prev) / prev) * 100).toFixed(2)) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * 5. 전세계 시가총액 TOP 100 수집 (CompaniesMarketCap 공식 CSV + 등락률)
  */
 async function fetchGlobalTop100(prevGlobal = []) {
-  const prevSectorByTicker = new Map(prevGlobal.map((s) => [s.ticker.toUpperCase(), s.sector]));
-  const prevChangeByTicker = new Map(prevGlobal.map((s) => [s.ticker.toUpperCase(), s.change]));
+  const prevSectorByTicker = new Map(
+    prevGlobal.filter((s) => s.sector && s.sector !== '글로벌').map((s) => [s.ticker.toUpperCase(), s.sector])
+  );
 
   const [csvText, changeMap] = await Promise.all([
     fetchText('https://companiesmarketcap.com/?download=csv'),
@@ -356,16 +443,13 @@ async function fetchGlobalTop100(prevGlobal = []) {
     const name = cols[1];
     const ticker = cols[2].toUpperCase();
     const rawMcapUsd = toNum(cols[3], 0);
+    const priceUsd = toNum(cols[4], 0);
     const rawCountry = cols[5];
 
     if (!name || !ticker || rawMcapUsd <= 0) continue;
 
     const [flag, country] = COUNTRY_MAP[rawCountry] || ['🌐', rawCountry || '글로벌'];
     const mcapB = Number((rawMcapUsd / 1e9).toFixed(1));
-    const change = changeMap.has(ticker)
-      ? changeMap.get(ticker)
-      : (prevChangeByTicker.get(ticker) ?? 0);
-
     items.push({
       id: `GL_${ticker}`,
       rank: items.length + 1,
@@ -373,11 +457,20 @@ async function fetchGlobalTop100(prevGlobal = []) {
       ticker,
       flag,
       country,
-      sector: prevSectorByTicker.get(ticker) || '글로벌',
+      sector: GLOBAL_SECTOR_MAP[ticker] || prevSectorByTicker.get(ticker) || '기타',
       mcapB,
-      change: Number(Number(change).toFixed(2)),
+      change: changeMap.has(ticker) ? Number(changeMap.get(ticker).toFixed(2)) : null,
+      _priceUsd: priceUsd,
     });
   }
+
+  // HTML에서 등락률을 못 찾은 종목은 Yahoo 일봉으로 보완 (비상장·티커 불일치는 null → 화면에 '–')
+  const missing = items.filter((it) => it.change === null);
+  await mapLimit(missing, 6, async (it) => {
+    it.change = await fetchYahooDailyChange(it.ticker, it._priceUsd);
+  });
+  for (const it of items) delete it._priceUsd;
+  console.log(`- 전세계 등락률: HTML ${changeMap.size}건, 미확보 ${items.filter((it) => it.change === null).length}건`);
 
   if (items.length < 50) {
     throw new Error(`전세계 TOP 100 파싱 건수 부족 (${items.length}건)`);
@@ -458,7 +551,10 @@ async function main() {
   console.log(`[완료] ${OUTPUT_PATH} 저장 완료 (환율: ${usdToKrw}원)`);
 }
 
-main().catch((err) => {
-  console.error('[치명적 오류]', err);
-  process.exit(1);
-});
+// 다른 스크립트에서 import 할 때는 실행하지 않음
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  main().catch((err) => {
+    console.error('[치명적 오류]', err);
+    process.exit(1);
+  });
+}
