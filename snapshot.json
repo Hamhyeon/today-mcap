@@ -1,7 +1,7 @@
 {
-  "dateKey": "2026-12-25",
+  "dateKey": "2026-12-26",
   "source": "remote",
-  "usdToKrw": 1333.02,
+  "usdToKrw": 1332.78,
   "indices": {
     "kr": [
       {
@@ -1266,7 +1266,7 @@
       "flag": "🇰🇷",
       "country": "한국",
       "sector": "반도체",
-      "mcapB": 897.4,
+      "mcapB": 893.3,
       "change": 1.6
     },
     {
@@ -1325,19 +1325,8 @@
       "change": 0.62
     },
     {
-      "id": "GL_000660.KS",
-      "rank": 22,
-      "name": "SK Hynix",
-      "ticker": "000660.KS",
-      "flag": "🇰🇷",
-      "country": "한국",
-      "sector": "반도체",
-      "mcapB": 623.2,
-      "change": 0.08
-    },
-    {
       "id": "GL_JNJ",
-      "rank": 23,
+      "rank": 22,
       "name": "Johnson & Johnson",
       "ticker": "JNJ",
       "flag": "🇺🇸",
@@ -1345,6 +1334,17 @@
       "sector": "헬스케어",
       "mcapB": 620.5,
       "change": 0.62
+    },
+    {
+      "id": "GL_000660.KS",
+      "rank": 23,
+      "name": "SK Hynix",
+      "ticker": "000660.KS",
+      "flag": "🇰🇷",
+      "country": "한국",
+      "sector": "반도체",
+      "mcapB": 620.3,
+      "change": 0.08
     },
     {
       "id": "GL_MA",
@@ -1420,8 +1420,8 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "금융",
-      "mcapB": 462.8,
-      "change": 1.64
+      "mcapB": 459.2,
+      "change": 0.95
     },
     {
       "id": "GL_TCEHY",
@@ -1431,8 +1431,8 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "빅테크",
-      "mcapB": 414.7,
-      "change": 0.31
+      "mcapB": 414,
+      "change": 0.13
     },
     {
       "id": "GL_PANW",
@@ -1486,8 +1486,8 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "금융",
-      "mcapB": 395.1,
-      "change": 1.99
+      "mcapB": 402.9,
+      "change": 2.12
     },
     {
       "id": "GL_688825.SS",
@@ -1498,7 +1498,7 @@
       "country": "중국",
       "sector": "반도체",
       "mcapB": 392.5,
-      "change": -1.04
+      "change": -1.15
     },
     {
       "id": "GL_RO.SW",
@@ -1508,7 +1508,7 @@
       "flag": "🇨🇭",
       "country": "스위스",
       "sector": "헬스케어",
-      "mcapB": 386.9,
+      "mcapB": 387.3,
       "change": 0.82
     },
     {
@@ -1563,7 +1563,7 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "금융",
-      "mcapB": 337.7,
+      "mcapB": 337.1,
       "change": 1.45
     },
     {
@@ -1651,8 +1651,8 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "소비재·유통",
-      "mcapB": 286.2,
-      "change": 0.41
+      "mcapB": 286.6,
+      "change": 0.31
     },
     {
       "id": "GL_RTX",
@@ -1783,7 +1783,7 @@
       "flag": "🇫🇷",
       "country": "프랑스",
       "sector": "소비재·유통",
-      "mcapB": 260.2,
+      "mcapB": 260.6,
       "change": 0.5
     },
     {
@@ -1805,7 +1805,7 @@
       "flag": "🇨🇭",
       "country": "스위스",
       "sector": "소비재·유통",
-      "mcapB": 259,
+      "mcapB": 259.3,
       "change": 1.05
     },
     {
@@ -1959,7 +1959,7 @@
       "flag": "🇩🇪",
       "country": "독일",
       "sector": "산업재",
-      "mcapB": 215.5,
+      "mcapB": 215.8,
       "change": 1.48
     },
     {
@@ -2047,7 +2047,7 @@
       "flag": "🇪🇸",
       "country": "스페인",
       "sector": "소비재·유통",
-      "mcapB": 199,
+      "mcapB": 199.3,
       "change": 0.44
     },
     {
@@ -2069,7 +2069,7 @@
       "flag": "🇫🇷",
       "country": "프랑스",
       "sector": "소비재·유통",
-      "mcapB": 195.9,
+      "mcapB": 196.2,
       "change": 0.24
     },
     {
@@ -2124,7 +2124,7 @@
       "flag": "🇩🇪",
       "country": "독일",
       "sector": "금융",
-      "mcapB": 192.6,
+      "mcapB": 192.9,
       "change": 1.58
     },
     {
@@ -2168,7 +2168,7 @@
       "flag": "🇦🇪",
       "country": "UAE",
       "sector": "산업재",
-      "mcapB": 184.5,
+      "mcapB": 185.1,
       "change": null
     },
     {
