@@ -1,41 +1,41 @@
 {
-  "dateKey": "2026-12-29",
+  "dateKey": "2026-12-30",
   "source": "remote",
-  "usdToKrw": 1332.38,
+  "usdToKrw": 1335.88,
   "indices": {
     "kr": [
       {
         "id": "KOSPI",
         "name": "코스피",
         "sub": "KOSPI",
-        "value": "5,206.62",
-        "diff": "+67.53",
-        "pct": 1.31,
+        "value": "5,160.71",
+        "diff": "-77.73",
+        "pct": -1.48,
         "points": [
-          5150.48,
           5290.34,
           5173.41,
           5223.44,
           5246.43,
           5139.09,
-          5206.62
+          5238.44,
+          5162.01
         ]
       },
       {
         "id": "KOSDAQ",
         "name": "코스닥",
         "sub": "KOSDAQ",
-        "value": "754.01",
-        "diff": "+16.31",
-        "pct": 2.21,
+        "value": "771.70",
+        "diff": "+9.90",
+        "pct": 1.3,
         "points": [
-          746.92,
           759.19,
           744.27,
           740.53,
           737.23,
           737.7,
-          753.89
+          761.8,
+          771.61
         ]
       }
     ],
@@ -43,49 +43,49 @@
       {
         "id": "SP500",
         "name": "S&P 500",
-        "value": "7,418.97",
-        "diff": "-11.96",
-        "pct": -0.16,
+        "value": "7,393.40",
+        "diff": "-25.57",
+        "pct": -0.34,
         "points": [
-          7196.6,
           7301.33,
           7349.16,
           7318.07,
           7378.44,
           7430.93,
-          7418.97
+          7418.97,
+          7393.4
         ]
       },
       {
         "id": "NASDAQ",
         "name": "나스닥",
-        "value": "25,090.63",
-        "diff": "-96.52",
-        "pct": -0.38,
+        "value": "24,936.33",
+        "diff": "-154.30",
+        "pct": -0.61,
         "points": [
-          24420.18,
           24888.18,
           25017.28,
           24745.98,
           25028.96,
           25187.15,
-          25090.63
+          25090.63,
+          24936.33
         ]
       },
       {
         "id": "DOW",
         "name": "다우",
-        "value": "50,481.92",
-        "diff": "-57.23",
-        "pct": -0.11,
+        "value": "50,455.94",
+        "diff": "-25.98",
+        "pct": -0.05,
         "points": [
-          48973.79,
           49574.63,
           49799.83,
           49781.23,
           50106.46,
           50539.15,
-          50481.92
+          50481.92,
+          50455.94
         ]
       }
     ]
@@ -98,8 +98,8 @@
       "ticker": "005930",
       "market": "코스피",
       "sector": "반도체",
-      "mcapEok": 10529148,
-      "change": 0.78
+      "mcapEok": 10280681,
+      "change": -2.9
     },
     {
       "rank": 2,
@@ -108,8 +108,8 @@
       "ticker": "000660",
       "market": "코스피",
       "sector": "반도체",
-      "mcapEok": 8191801,
-      "change": 2.2
+      "mcapEok": 7891412,
+      "change": -3.5
     },
     {
       "rank": 3,
@@ -118,8 +118,8 @@
       "ticker": "005935",
       "market": "코스피",
       "sector": "반도체",
-      "mcapEok": 1205964,
-      "change": -1.83
+      "mcapEok": 1157019,
+      "change": -4.25
     },
     {
       "rank": 4,
@@ -128,8 +128,8 @@
       "ticker": "402340",
       "market": "코스피",
       "sector": "IT·플랫폼",
-      "mcapEok": 928745,
-      "change": 2.03
+      "mcapEok": 889168,
+      "change": -4.67
     },
     {
       "rank": 5,
@@ -138,8 +138,8 @@
       "ticker": "373220",
       "market": "코스피",
       "sector": "2차전지",
-      "mcapEok": 811980,
-      "change": 1.46
+      "mcapEok": 855270,
+      "change": 3.1
     },
     {
       "rank": 6,
@@ -148,28 +148,28 @@
       "ticker": "207940",
       "market": "코스피",
       "sector": "바이오",
-      "mcapEok": 707533,
-      "change": -0.48
+      "mcapEok": 747596,
+      "change": 4.94
     },
     {
       "rank": 7,
-      "id": "KR_009150",
-      "name": "삼성전기",
-      "ticker": "009150",
-      "market": "코스피",
-      "sector": "전자·부품",
-      "mcapEok": 680460,
-      "change": -0.65
-    },
-    {
-      "rank": 8,
       "id": "KR_005380",
       "name": "현대차",
       "ticker": "005380",
       "market": "코스피",
       "sector": "자동차",
-      "mcapEok": 644989,
-      "change": 1.93
+      "mcapEok": 642954,
+      "change": -0.63
+    },
+    {
+      "rank": 8,
+      "id": "KR_009150",
+      "name": "삼성전기",
+      "ticker": "009150",
+      "market": "코스피",
+      "sector": "전자·부품",
+      "mcapEok": 639705,
+      "change": -4.45
     },
     {
       "rank": 9,
@@ -178,8 +178,8 @@
       "ticker": "032830",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 543000,
-      "change": -1.09
+      "mcapEok": 532000,
+      "change": -3.1
     },
     {
       "rank": 10,
@@ -188,8 +188,8 @@
       "ticker": "068270",
       "market": "코스피",
       "sector": "바이오",
-      "mcapEok": 517648,
-      "change": 0.45
+      "mcapEok": 528094,
+      "change": 1.34
     },
     {
       "rank": 11,
@@ -198,8 +198,8 @@
       "ticker": "105560",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 509332,
-      "change": 0.07
+      "mcapEok": 508622,
+      "change": -0.97
     },
     {
       "rank": 12,
@@ -208,8 +208,8 @@
       "ticker": "028260",
       "market": "코스피",
       "sector": "지주·상사",
-      "mcapEok": 499476,
-      "change": -2.07
+      "mcapEok": 478394,
+      "change": -4.84
     },
     {
       "rank": 13,
@@ -218,8 +218,8 @@
       "ticker": "000270",
       "market": "코스피",
       "sector": "자동차",
-      "mcapEok": 423208,
-      "change": -0.46
+      "mcapEok": 426721,
+      "change": 0.18
     },
     {
       "rank": 14,
@@ -228,28 +228,28 @@
       "ticker": "012330",
       "market": "코스피",
       "sector": "자동차",
-      "mcapEok": 410031,
-      "change": 1.33
+      "mcapEok": 416318,
+      "change": 0.11
     },
     {
       "rank": 15,
-      "id": "KR_012450",
-      "name": "한화에어로스페이스",
-      "ticker": "012450",
-      "market": "코스피",
-      "sector": "조선·방산",
-      "mcapEok": 404257,
-      "change": 6.67
-    },
-    {
-      "rank": 16,
       "id": "KR_055550",
       "name": "신한지주",
       "ticker": "055550",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 400882,
-      "change": 0.58
+      "mcapEok": 401807,
+      "change": -1.03
+    },
+    {
+      "rank": 16,
+      "id": "KR_012450",
+      "name": "한화에어로스페이스",
+      "ticker": "012450",
+      "market": "코스피",
+      "sector": "조선·방산",
+      "mcapEok": 386210,
+      "change": -3.6
     },
     {
       "rank": 17,
@@ -258,28 +258,28 @@
       "ticker": "034730",
       "market": "코스피",
       "sector": "지주·상사",
-      "mcapEok": 376289,
-      "change": 1.96
+      "mcapEok": 374839,
+      "change": -1.71
     },
     {
       "rank": 18,
+      "id": "KR_006400",
+      "name": "삼성SDI",
+      "ticker": "006400",
+      "market": "코스피",
+      "sector": "2차전지",
+      "mcapEok": 360391,
+      "change": -0.85
+    },
+    {
+      "rank": 19,
       "id": "KR_034020",
       "name": "두산에너빌리티",
       "ticker": "034020",
       "market": "코스피",
       "sector": "전력·에너지",
       "mcapEok": 356152,
-      "change": 4.32
-    },
-    {
-      "rank": 19,
-      "id": "KR_006400",
-      "name": "삼성SDI",
-      "ticker": "006400",
-      "market": "코스피",
-      "sector": "2차전지",
-      "mcapEok": 355369,
-      "change": 9.39
+      "change": -0.54
     },
     {
       "rank": 20,
@@ -288,8 +288,8 @@
       "ticker": "086790",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 306487,
-      "change": 0.8
+      "mcapEok": 307832,
+      "change": -0.61
     },
     {
       "rank": 21,
@@ -299,7 +299,7 @@
       "market": "코스피",
       "sector": "조선·방산",
       "mcapEok": 295991,
-      "change": 3.87
+      "change": -0.35
     },
     {
       "rank": 22,
@@ -308,8 +308,8 @@
       "ticker": "066570",
       "market": "코스피",
       "sector": "전자·부품",
-      "mcapEok": 274605,
-      "change": -0.47
+      "mcapEok": 273793,
+      "change": -0.88
     },
     {
       "rank": 23,
@@ -318,8 +318,8 @@
       "ticker": "000810",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 267438,
-      "change": -0.66
+      "mcapEok": 268778,
+      "change": 0
     },
     {
       "rank": 24,
@@ -328,88 +328,88 @@
       "ticker": "035420",
       "market": "코스피",
       "sector": "IT·플랫폼",
-      "mcapEok": 248664,
-      "change": 1.36
+      "mcapEok": 252313,
+      "change": 0.82
     },
     {
       "rank": 25,
-      "id": "KR_010120",
-      "name": "LS ELECTRIC",
-      "ticker": "010120",
-      "market": "코스피",
-      "sector": "전력·에너지",
-      "mcapEok": 239550,
-      "change": 4.24
-    },
-    {
-      "rank": 26,
       "id": "KR_138040",
       "name": "메리츠금융지주",
       "ticker": "138040",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 229266,
-      "change": 2.01
+      "mcapEok": 236127,
+      "change": 1.73
+    },
+    {
+      "rank": 26,
+      "id": "KR_010120",
+      "name": "LS ELECTRIC",
+      "ticker": "010120",
+      "market": "코스피",
+      "sector": "전력·에너지",
+      "mcapEok": 234450,
+      "change": -3.28
     },
     {
       "rank": 27,
-      "id": "KR_018260",
-      "name": "삼성에스디에스",
-      "ticker": "018260",
-      "market": "코스피",
-      "sector": "IT·플랫폼",
-      "mcapEok": 224702,
-      "change": -4.28
-    },
-    {
-      "rank": 28,
       "id": "KR_011200",
       "name": "HMM",
       "ticker": "011200",
       "market": "코스피",
       "sector": "운송·물류",
-      "mcapEok": 223547,
-      "change": 0.21
+      "mcapEok": 232508,
+      "change": 4.01
     },
     {
-      "rank": 29,
-      "id": "KR_316140",
-      "name": "우리금융지주",
-      "ticker": "316140",
-      "market": "코스피",
-      "sector": "금융",
-      "mcapEok": 222124,
-      "change": -0.17
-    },
-    {
-      "rank": 30,
+      "rank": 28,
       "id": "KR_005490",
       "name": "POSCO홀딩스",
       "ticker": "005490",
       "market": "코스피",
       "sector": "소재·화학",
-      "mcapEok": 221480,
-      "change": 0.9
+      "mcapEok": 231385,
+      "change": 3.36
+    },
+    {
+      "rank": 29,
+      "id": "KR_018260",
+      "name": "삼성에스디에스",
+      "ticker": "018260",
+      "market": "코스피",
+      "sector": "IT·플랫폼",
+      "mcapEok": 230890,
+      "change": 1.02
+    },
+    {
+      "rank": 30,
+      "id": "KR_316140",
+      "name": "우리금융지주",
+      "ticker": "316140",
+      "market": "코스피",
+      "sector": "금융",
+      "mcapEok": 223966,
+      "change": -0.49
     },
     {
       "rank": 31,
-      "id": "KR_298040",
-      "name": "효성중공업",
-      "ticker": "298040",
-      "market": "코스피",
-      "sector": "전력·에너지",
-      "mcapEok": 211574,
-      "change": 4.71
-    },
-    {
-      "rank": 32,
       "id": "KR_267260",
       "name": "HD현대일렉트릭",
       "ticker": "267260",
       "market": "코스피",
       "sector": "전력·에너지",
-      "mcapEok": 204387,
-      "change": 4.81
+      "mcapEok": 206550,
+      "change": -0.87
+    },
+    {
+      "rank": 32,
+      "id": "KR_298040",
+      "name": "효성중공업",
+      "ticker": "298040",
+      "market": "코스피",
+      "sector": "전력·에너지",
+      "mcapEok": 206352,
+      "change": -3.91
     },
     {
       "rank": 33,
@@ -418,8 +418,8 @@
       "ticker": "051910",
       "market": "코스피",
       "sector": "소재·화학",
-      "mcapEok": 195541,
-      "change": 3.36
+      "mcapEok": 204012,
+      "change": 3.4
     },
     {
       "rank": 34,
@@ -428,8 +428,8 @@
       "ticker": "010130",
       "market": "코스피",
       "sector": "소재·화학",
-      "mcapEok": 194327,
-      "change": -5.58
+      "mcapEok": 203511,
+      "change": 2.42
     },
     {
       "rank": 35,
@@ -439,7 +439,7 @@
       "market": "코스피",
       "sector": "조선·방산",
       "mcapEok": 193918,
-      "change": 2.62
+      "change": 0.37
     },
     {
       "rank": 36,
@@ -448,8 +448,8 @@
       "ticker": "015760",
       "market": "코스피",
       "sector": "전력·에너지",
-      "mcapEok": 176540,
-      "change": 0.73
+      "mcapEok": 174614,
+      "change": -1.27
     },
     {
       "rank": 37,
@@ -458,68 +458,68 @@
       "ticker": "086280",
       "market": "코스피",
       "sector": "운송·물류",
-      "mcapEok": 168000,
-      "change": 0.22
+      "mcapEok": 171375,
+      "change": 0.88
     },
     {
       "rank": 38,
-      "id": "KR_033780",
-      "name": "KT&G",
-      "ticker": "033780",
-      "market": "코스피",
-      "sector": "소비재·유통",
-      "mcapEok": 165266,
-      "change": -0.13
-    },
-    {
-      "rank": 39,
       "id": "KR_096770",
       "name": "SK이노베이션",
       "ticker": "096770",
       "market": "코스피",
       "sector": "전력·에너지",
-      "mcapEok": 161784,
-      "change": 4.13
+      "mcapEok": 167869,
+      "change": 2.37
+    },
+    {
+      "rank": 39,
+      "id": "KR_033780",
+      "name": "KT&G",
+      "ticker": "033780",
+      "market": "코스피",
+      "sector": "소비재·유통",
+      "mcapEok": 163535,
+      "change": 0.5
     },
     {
       "rank": 40,
-      "id": "KR_042660",
-      "name": "한화오션",
-      "ticker": "042660",
-      "market": "코스피",
-      "sector": "조선·방산",
-      "mcapEok": 161173,
-      "change": 4.57
-    },
-    {
-      "rank": 41,
-      "id": "KR_017670",
-      "name": "SK텔레콤",
-      "ticker": "017670",
-      "market": "코스피",
-      "sector": "통신",
-      "mcapEok": 158730,
-      "change": -0.14
-    },
-    {
-      "rank": 42,
-      "id": "KR_003550",
-      "name": "LG",
-      "ticker": "003550",
-      "market": "코스피",
-      "sector": "지주·상사",
-      "mcapEok": 157088,
-      "change": -2.35
-    },
-    {
-      "rank": 43,
       "id": "KR_003670",
       "name": "포스코퓨처엠",
       "ticker": "003670",
       "market": "코스피",
       "sector": "2차전지",
-      "mcapEok": 154944,
-      "change": 3.08
+      "mcapEok": 163127,
+      "change": 2.12
+    },
+    {
+      "rank": 41,
+      "id": "KR_042660",
+      "name": "한화오션",
+      "ticker": "042660",
+      "market": "코스피",
+      "sector": "조선·방산",
+      "mcapEok": 161480,
+      "change": 0.19
+    },
+    {
+      "rank": 42,
+      "id": "KR_017670",
+      "name": "SK텔레콤",
+      "ticker": "017670",
+      "market": "코스피",
+      "sector": "통신",
+      "mcapEok": 161093,
+      "change": 0.67
+    },
+    {
+      "rank": 43,
+      "id": "KR_003550",
+      "name": "LG",
+      "ticker": "003550",
+      "market": "코스피",
+      "sector": "지주·상사",
+      "mcapEok": 160264,
+      "change": 0.86
     },
     {
       "rank": 44,
@@ -528,8 +528,8 @@
       "ticker": "042700",
       "market": "코스피",
       "sector": "반도체",
-      "mcapEok": 154310,
-      "change": 2.27
+      "mcapEok": 153739,
+      "change": -1.59
     },
     {
       "rank": 45,
@@ -538,58 +538,58 @@
       "ticker": "272210",
       "market": "코스피",
       "sector": "조선·방산",
-      "mcapEok": 150096,
-      "change": 13.34
+      "mcapEok": 152269,
+      "change": 1.64
     },
     {
       "rank": 46,
-      "id": "KR_024110",
-      "name": "기업은행",
-      "ticker": "024110",
-      "market": "코스피",
-      "sector": "금융",
-      "mcapEok": 147444,
-      "change": -0.59
-    },
-    {
-      "rank": 47,
       "id": "KR_006800",
       "name": "미래에셋증권",
       "ticker": "006800",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 145801,
-      "change": 6.34
+      "mcapEok": 149874,
+      "change": 2.03
+    },
+    {
+      "rank": 47,
+      "id": "KR_024110",
+      "name": "기업은행",
+      "ticker": "024110",
+      "market": "코스피",
+      "sector": "금융",
+      "mcapEok": 147922,
+      "change": -0.75
     },
     {
       "rank": 48,
-      "id": "KR_028050",
-      "name": "삼성E&A",
-      "ticker": "028050",
-      "market": "코스피",
-      "sector": "건설",
-      "mcapEok": 139160,
-      "change": 2.45
-    },
-    {
-      "rank": 49,
       "id": "KR_035720",
       "name": "카카오",
       "ticker": "035720",
       "market": "코스피",
       "sector": "IT·플랫폼",
-      "mcapEok": 136247,
-      "change": 1.14
+      "mcapEok": 140628,
+      "change": 2.39
     },
     {
-      "rank": 50,
+      "rank": 49,
       "id": "KR_010140",
       "name": "삼성중공업",
       "ticker": "010140",
       "market": "코스피",
       "sector": "조선·방산",
-      "mcapEok": 135023,
-      "change": 4.22
+      "mcapEok": 135706,
+      "change": 0.13
+    },
+    {
+      "rank": 50,
+      "id": "KR_028050",
+      "name": "삼성E&A",
+      "ticker": "028050",
+      "market": "코스피",
+      "sector": "건설",
+      "mcapEok": 135044,
+      "change": -3.77
     },
     {
       "rank": 51,
@@ -598,8 +598,8 @@
       "ticker": "307950",
       "market": "코스피",
       "sector": "IT·플랫폼",
-      "mcapEok": 128481,
-      "change": -2.4
+      "mcapEok": 132458,
+      "change": 0.21
     },
     {
       "rank": 52,
@@ -608,8 +608,8 @@
       "ticker": "196170",
       "market": "코스닥",
       "sector": "바이오",
-      "mcapEok": 128472,
-      "change": 6.04
+      "mcapEok": 131955,
+      "change": 0.42
     },
     {
       "rank": 53,
@@ -618,28 +618,28 @@
       "ticker": "267250",
       "market": "코스피",
       "sector": "지주·상사",
-      "mcapEok": 122834,
-      "change": 2.1
+      "mcapEok": 124098,
+      "change": -0.06
     },
     {
       "rank": 54,
+      "id": "KR_247540",
+      "name": "에코프로비엠",
+      "ticker": "247540",
+      "market": "코스닥",
+      "sector": "2차전지",
+      "mcapEok": 121090,
+      "change": 7.66
+    },
+    {
+      "rank": 55,
       "id": "KR_030200",
       "name": "KT",
       "ticker": "030200",
       "market": "코스피",
       "sector": "통신",
-      "mcapEok": 118954,
-      "change": -0.53
-    },
-    {
-      "rank": 55,
-      "id": "KR_005830",
-      "name": "DB손해보험",
-      "ticker": "005830",
-      "market": "코스피",
-      "sector": "금융",
-      "mcapEok": 115805,
-      "change": -0.84
+      "mcapEok": 119458,
+      "change": -0.52
     },
     {
       "rank": 56,
@@ -648,178 +648,178 @@
       "ticker": "0126Z0",
       "market": "코스피",
       "sector": "바이오",
-      "mcapEok": 111600,
-      "change": -0.11
+      "mcapEok": 119314,
+      "change": 5.62
     },
     {
       "rank": 57,
-      "id": "KR_047810",
-      "name": "한국항공우주",
-      "ticker": "047810",
+      "id": "KR_005830",
+      "name": "DB손해보험",
+      "ticker": "005830",
       "market": "코스피",
-      "sector": "조선·방산",
-      "mcapEok": 110732,
-      "change": 6.77
+      "sector": "금융",
+      "mcapEok": 116329,
+      "change": -0.34
     },
     {
       "rank": 58,
-      "id": "KR_180640",
-      "name": "한진칼",
-      "ticker": "180640",
-      "market": "코스피",
-      "sector": "지주·상사",
-      "mcapEok": 110625,
-      "change": 2.16
-    },
-    {
-      "rank": 59,
-      "id": "KR_010950",
-      "name": "S-Oil",
-      "ticker": "010950",
-      "market": "코스피",
-      "sector": "전력·에너지",
-      "mcapEok": 109881,
-      "change": 1.35
-    },
-    {
-      "rank": 60,
-      "id": "KR_247540",
-      "name": "에코프로비엠",
-      "ticker": "247540",
-      "market": "코스닥",
-      "sector": "2차전지",
-      "mcapEok": 109240,
-      "change": 4.75
-    },
-    {
-      "rank": 61,
-      "id": "KR_003490",
-      "name": "대한항공",
-      "ticker": "003490",
-      "market": "코스피",
-      "sector": "운송·물류",
-      "mcapEok": 108809,
-      "change": 0.34
-    },
-    {
-      "rank": 62,
       "id": "KR_278470",
       "name": "에이피알",
       "ticker": "278470",
       "market": "코스피",
       "sector": "소비재·유통",
-      "mcapEok": 108758,
-      "change": 2.47
+      "mcapEok": 113999,
+      "change": 4.46
     },
     {
-      "rank": 63,
+      "rank": 59,
+      "id": "KR_180640",
+      "name": "한진칼",
+      "ticker": "180640",
+      "market": "코스피",
+      "sector": "지주·상사",
+      "mcapEok": 112027,
+      "change": 0.06
+    },
+    {
+      "rank": 60,
+      "id": "KR_010950",
+      "name": "S-Oil",
+      "ticker": "010950",
+      "market": "코스피",
+      "sector": "전력·에너지",
+      "mcapEok": 111795,
+      "change": 0.91
+    },
+    {
+      "rank": 61,
+      "id": "KR_047810",
+      "name": "한국항공우주",
+      "ticker": "047810",
+      "market": "코스피",
+      "sector": "조선·방산",
+      "mcapEok": 108490,
+      "change": -1.94
+    },
+    {
+      "rank": 62,
       "id": "KR_277810",
       "name": "레인보우로보틱스",
       "ticker": "277810",
       "market": "코스닥",
       "sector": "로봇·기계",
-      "mcapEok": 104371,
-      "change": -0.19
+      "mcapEok": 107281,
+      "change": 2.6
     },
     {
-      "rank": 64,
+      "rank": 63,
       "id": "KR_323410",
       "name": "카카오뱅크",
       "ticker": "323410",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 103238,
-      "change": -0.23
+      "mcapEok": 106576,
+      "change": 2.05
+    },
+    {
+      "rank": 64,
+      "id": "KR_003490",
+      "name": "대한항공",
+      "ticker": "003490",
+      "market": "코스피",
+      "sector": "운송·물류",
+      "mcapEok": 106416,
+      "change": -3.02
     },
     {
       "rank": 65,
-      "id": "KR_000720",
-      "name": "현대건설",
-      "ticker": "000720",
-      "market": "코스피",
-      "sector": "건설",
-      "mcapEok": 102002,
-      "change": 4.09
-    },
-    {
-      "rank": 66,
-      "id": "KR_079550",
-      "name": "LIG디펜스앤에어로스페이스",
-      "ticker": "079550",
-      "market": "코스피",
-      "sector": "조선·방산",
-      "mcapEok": 101640,
-      "change": 7.69
-    },
-    {
-      "rank": 67,
-      "id": "KR_064400",
-      "name": "LG씨엔에스",
-      "ticker": "064400",
-      "market": "코스피",
-      "sector": "IT·플랫폼",
-      "mcapEok": 97952,
-      "change": -4.71
-    },
-    {
-      "rank": 68,
       "id": "KR_086520",
       "name": "에코프로",
       "ticker": "086520",
       "market": "코스닥",
       "sector": "2차전지",
-      "mcapEok": 97216,
-      "change": 4.68
+      "mcapEok": 105634,
+      "change": 5.71
     },
     {
-      "rank": 69,
-      "id": "KR_000150",
-      "name": "두산",
-      "ticker": "000150",
+      "rank": 66,
+      "id": "KR_064400",
+      "name": "LG씨엔에스",
+      "ticker": "064400",
       "market": "코스피",
-      "sector": "지주·상사",
-      "mcapEok": 97099,
-      "change": 3.81
+      "sector": "IT·플랫폼",
+      "mcapEok": 102118,
+      "change": 2.53
     },
     {
-      "rank": 70,
+      "rank": 67,
       "id": "KR_047050",
       "name": "포스코인터내셔널",
       "ticker": "047050",
       "market": "코스피",
       "sector": "지주·상사",
-      "mcapEok": 96230,
-      "change": 2.63
+      "mcapEok": 101332,
+      "change": 4.92
     },
     {
-      "rank": 71,
+      "rank": 68,
+      "id": "KR_079550",
+      "name": "LIG디펜스앤에어로스페이스",
+      "ticker": "079550",
+      "market": "코스피",
+      "sector": "조선·방산",
+      "mcapEok": 100870,
+      "change": 0.66
+    },
+    {
+      "rank": 69,
+      "id": "KR_000720",
+      "name": "현대건설",
+      "ticker": "000720",
+      "market": "코스피",
+      "sector": "건설",
+      "mcapEok": 100554,
+      "change": -3.22
+    },
+    {
+      "rank": 70,
       "id": "KR_259960",
       "name": "크래프톤",
       "ticker": "259960",
       "market": "코스피",
       "sector": "게임·엔터",
-      "mcapEok": 94604,
-      "change": 4.47
+      "mcapEok": 96423,
+      "change": 2.66
     },
     {
-      "rank": 72,
+      "rank": 71,
       "id": "KR_443060",
       "name": "HD현대마린솔루션",
       "ticker": "443060",
       "market": "코스피",
       "sector": "조선·방산",
-      "mcapEok": 93254,
-      "change": 0.24
+      "mcapEok": 96168,
+      "change": 3.13
     },
     {
-      "rank": 73,
+      "rank": 72,
       "id": "KR_005940",
       "name": "NH투자증권",
       "ticker": "005940",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 92855,
-      "change": 0.8
+      "mcapEok": 95255,
+      "change": 0.98
+    },
+    {
+      "rank": 73,
+      "id": "KR_000150",
+      "name": "두산",
+      "ticker": "000150",
+      "market": "코스피",
+      "sector": "지주·상사",
+      "mcapEok": 94394,
+      "change": -3.49
     },
     {
       "rank": 74,
@@ -828,8 +828,8 @@
       "ticker": "071050",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 84202,
-      "change": 3.14
+      "mcapEok": 86208,
+      "change": 1.18
     },
     {
       "rank": 75,
@@ -838,8 +838,8 @@
       "ticker": "011070",
       "market": "코스피",
       "sector": "전자·부품",
-      "mcapEok": 83891,
-      "change": 2.16
+      "mcapEok": 84482,
+      "change": -0.42
     },
     {
       "rank": 76,
@@ -848,48 +848,48 @@
       "ticker": "003230",
       "market": "코스피",
       "sector": "소비재·유통",
-      "mcapEok": 83315,
-      "change": 0.73
+      "mcapEok": 84144,
+      "change": -0.09
     },
     {
       "rank": 77,
-      "id": "KR_064350",
-      "name": "현대로템",
-      "ticker": "064350",
-      "market": "코스피",
-      "sector": "조선·방산",
-      "mcapEok": 82402,
-      "change": 6.49
-    },
-    {
-      "rank": 78,
-      "id": "KR_161390",
-      "name": "한국타이어앤테크놀로지",
-      "ticker": "161390",
-      "market": "코스피",
-      "sector": "자동차",
-      "mcapEok": 80767,
-      "change": 0
-    },
-    {
-      "rank": 79,
-      "id": "KR_090430",
-      "name": "아모레퍼시픽",
-      "ticker": "090430",
-      "market": "코스피",
-      "sector": "소비재·유통",
-      "mcapEok": 76626,
-      "change": -1.43
-    },
-    {
-      "rank": 80,
       "id": "KR_352820",
       "name": "하이브",
       "ticker": "352820",
       "market": "코스피",
       "sector": "게임·엔터",
-      "mcapEok": 74402,
-      "change": -0.69
+      "mcapEok": 81817,
+      "change": 7.78
+    },
+    {
+      "rank": 78,
+      "id": "KR_064350",
+      "name": "현대로템",
+      "ticker": "064350",
+      "market": "코스피",
+      "sector": "조선·방산",
+      "mcapEok": 80984,
+      "change": -1.72
+    },
+    {
+      "rank": 79,
+      "id": "KR_161390",
+      "name": "한국타이어앤테크놀로지",
+      "ticker": "161390",
+      "market": "코스피",
+      "sector": "자동차",
+      "mcapEok": 80643,
+      "change": -0.91
+    },
+    {
+      "rank": 80,
+      "id": "KR_090430",
+      "name": "아모레퍼시픽",
+      "ticker": "090430",
+      "market": "코스피",
+      "sector": "소비재·유통",
+      "mcapEok": 78497,
+      "change": 1.21
     },
     {
       "rank": 81,
@@ -898,8 +898,8 @@
       "ticker": "006260",
       "market": "코스피",
       "sector": "지주·상사",
-      "mcapEok": 73164,
-      "change": 3.99
+      "mcapEok": 72540,
+      "change": -1.69
     },
     {
       "rank": 82,
@@ -908,8 +908,8 @@
       "ticker": "016360",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 71172,
-      "change": -0.37
+      "mcapEok": 70904,
+      "change": -1.12
     },
     {
       "rank": 83,
@@ -918,8 +918,8 @@
       "ticker": "326030",
       "market": "코스피",
       "sector": "바이오",
-      "mcapEok": 69072,
-      "change": 0.46
+      "mcapEok": 70873,
+      "change": 1.46
     },
     {
       "rank": 84,
@@ -928,28 +928,28 @@
       "ticker": "000500",
       "market": "코스피",
       "sector": "전력·에너지",
-      "mcapEok": 68786,
-      "change": 2.9
+      "mcapEok": 69531,
+      "change": 0
     },
     {
       "rank": 85,
-      "id": "KR_078930",
-      "name": "GS",
-      "ticker": "078930",
-      "market": "코스피",
-      "sector": "지주·상사",
-      "mcapEok": 66885,
-      "change": 1.69
-    },
-    {
-      "rank": 86,
       "id": "KR_021240",
       "name": "코웨이",
       "ticker": "021240",
       "market": "코스피",
       "sector": "소비재·유통",
-      "mcapEok": 65220,
-      "change": -2.11
+      "mcapEok": 66622,
+      "change": 0.64
+    },
+    {
+      "rank": 86,
+      "id": "KR_078930",
+      "name": "GS",
+      "ticker": "078930",
+      "market": "코스피",
+      "sector": "지주·상사",
+      "mcapEok": 66327,
+      "change": -1.79
     },
     {
       "rank": 87,
@@ -958,8 +958,8 @@
       "ticker": "036930",
       "market": "코스닥",
       "sector": "반도체",
-      "mcapEok": 63912,
-      "change": 0.88
+      "mcapEok": 64330,
+      "change": -1.56
     },
     {
       "rank": 88,
@@ -969,17 +969,17 @@
       "market": "코스피",
       "sector": "통신",
       "mcapEok": 63367,
-      "change": -0.8
+      "change": -1.45
     },
     {
       "rank": 89,
-      "id": "KR_039490",
-      "name": "키움증권",
-      "ticker": "039490",
-      "market": "코스피",
-      "sector": "금융",
-      "mcapEok": 61768,
-      "change": -5.61
+      "id": "KR_000250",
+      "name": "삼천당제약",
+      "ticker": "000250",
+      "market": "코스닥",
+      "sector": "바이오",
+      "mcapEok": 61341,
+      "change": 12.23
     },
     {
       "rank": 90,
@@ -988,28 +988,28 @@
       "ticker": "009830",
       "market": "코스피",
       "sector": "전력·에너지",
-      "mcapEok": 59709,
-      "change": 16.96
+      "mcapEok": 61058,
+      "change": -0.18
     },
     {
       "rank": 91,
+      "id": "KR_039490",
+      "name": "키움증권",
+      "ticker": "039490",
+      "market": "코스피",
+      "sector": "금융",
+      "mcapEok": 59407,
+      "change": -5.03
+    },
+    {
+      "rank": 92,
       "id": "KR_000100",
       "name": "유한양행",
       "ticker": "000100",
       "market": "코스피",
       "sector": "바이오",
-      "mcapEok": 55285,
-      "change": 0.81
-    },
-    {
-      "rank": 92,
-      "id": "KR_005387",
-      "name": "현대차2우B",
-      "ticker": "005387",
-      "market": "코스피",
-      "sector": "자동차",
-      "mcapEok": 55051,
-      "change": 0.44
+      "mcapEok": 56979,
+      "change": 1.98
     },
     {
       "rank": 93,
@@ -1018,48 +1018,48 @@
       "ticker": "128940",
       "market": "코스피",
       "sector": "바이오",
-      "mcapEok": 54657,
-      "change": -3.81
+      "mcapEok": 56757,
+      "change": 1.36
     },
     {
       "rank": 94,
+      "id": "KR_005387",
+      "name": "현대차2우B",
+      "ticker": "005387",
+      "market": "코스피",
+      "sector": "자동차",
+      "mcapEok": 55051,
+      "change": -0.62
+    },
+    {
+      "rank": 95,
       "id": "KR_007660",
       "name": "이수페타시스",
       "ticker": "007660",
       "market": "코스피",
       "sector": "전자·부품",
-      "mcapEok": 54103,
-      "change": 3.08
+      "mcapEok": 53515,
+      "change": -2.02
     },
     {
-      "rank": 95,
+      "rank": 96,
       "id": "KR_000880",
       "name": "한화",
       "ticker": "000880",
       "market": "코스피",
       "sector": "지주·상사",
-      "mcapEok": 53756,
-      "change": 8.74
+      "mcapEok": 52529,
+      "change": -0.81
     },
     {
-      "rank": 96,
+      "rank": 97,
       "id": "KR_029780",
       "name": "삼성카드",
       "ticker": "029780",
       "market": "코스피",
       "sector": "금융",
-      "mcapEok": 51383,
+      "mcapEok": 51847,
       "change": -0.11
-    },
-    {
-      "rank": 97,
-      "id": "KR_000250",
-      "name": "삼천당제약",
-      "ticker": "000250",
-      "market": "코스닥",
-      "sector": "바이오",
-      "mcapEok": 50668,
-      "change": 11.51
     },
     {
       "rank": 98,
@@ -1068,8 +1068,8 @@
       "ticker": "047040",
       "market": "코스피",
       "sector": "건설",
-      "mcapEok": 48033,
-      "change": 3.27
+      "mcapEok": 48197,
+      "change": -2.01
     },
     {
       "rank": 99,
@@ -1078,8 +1078,8 @@
       "ticker": "241560",
       "market": "코스피",
       "sector": "로봇·기계",
-      "mcapEok": 46826,
-      "change": 1.14
+      "mcapEok": 47209,
+      "change": 0.72
     },
     {
       "rank": 100,
@@ -1088,8 +1088,8 @@
       "ticker": "271560",
       "market": "코스피",
       "sector": "소비재·유통",
-      "mcapEok": 46683,
-      "change": 0.43
+      "mcapEok": 47158,
+      "change": 0.68
     }
   ],
   "global": [
@@ -1101,8 +1101,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "빅테크",
-      "mcapB": 4995.6,
-      "change": -0.55
+      "mcapB": 4990.4,
+      "change": -0.1
     },
     {
       "id": "GL_GOOG",
@@ -1112,8 +1112,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "빅테크",
-      "mcapB": 3513.1,
-      "change": -1.19
+      "mcapB": 3463.8,
+      "change": -1.4
     },
     {
       "id": "GL_MSFT",
@@ -1123,8 +1123,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "빅테크",
-      "mcapB": 3443.7,
-      "change": -0.62
+      "mcapB": 3429.7,
+      "change": -0.41
     },
     {
       "id": "GL_NVDA",
@@ -1134,8 +1134,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "반도체",
-      "mcapB": 3404.4,
-      "change": 0.01
+      "mcapB": 3362.6,
+      "change": -1.23
     },
     {
       "id": "GL_AMZN",
@@ -1145,8 +1145,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "빅테크",
-      "mcapB": 2963.2,
-      "change": -0.06
+      "mcapB": 2962.7,
+      "change": -0.02
     },
     {
       "id": "GL_SPCX",
@@ -1156,8 +1156,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "산업재",
-      "mcapB": 2097.9,
-      "change": -0.44
+      "mcapB": 2098.3,
+      "change": 0.02
     },
     {
       "id": "GL_ANT",
@@ -1167,8 +1167,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "IT·소프트웨어",
-      "mcapB": 2060.6,
-      "change": -1.84
+      "mcapB": 2009.5,
+      "change": -2.48
     },
     {
       "id": "GL_AVGO",
@@ -1178,8 +1178,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "반도체",
-      "mcapB": 1933.3,
-      "change": 1.44
+      "mcapB": 1903.9,
+      "change": -1.52
     },
     {
       "id": "GL_META",
@@ -1189,8 +1189,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "빅테크",
-      "mcapB": 1863.8,
-      "change": -1.06
+      "mcapB": 1845.8,
+      "change": -0.97
     },
     {
       "id": "GL_TSM",
@@ -1200,8 +1200,8 @@
       "flag": "🇹🇼",
       "country": "대만",
       "sector": "반도체",
-      "mcapB": 1805,
-      "change": -0.02
+      "mcapB": 1776.8,
+      "change": -1.56
     },
     {
       "id": "GL_2222.SR",
@@ -1211,7 +1211,7 @@
       "flag": "🇸🇦",
       "country": "사우디",
       "sector": "에너지",
-      "mcapB": 1686.2,
+      "mcapB": 1691.8,
       "change": 0.31
     },
     {
@@ -1222,8 +1222,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "자동차",
-      "mcapB": 1525.1,
-      "change": -1.95
+      "mcapB": 1518.8,
+      "change": -0.41
     },
     {
       "id": "GL_BRK-B",
@@ -1233,8 +1233,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 1251.7,
-      "change": 0.23
+      "mcapB": 1255.3,
+      "change": 0.29
     },
     {
       "id": "GL_LLY",
@@ -1244,8 +1244,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "헬스케어",
-      "mcapB": 1199.2,
-      "change": -0.26
+      "mcapB": 1202.9,
+      "change": 0.31
     },
     {
       "id": "GL_WMT",
@@ -1255,8 +1255,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "소비재·유통",
-      "mcapB": 984.5,
-      "change": -0.3
+      "mcapB": 986.7,
+      "change": 0.23
     },
     {
       "id": "GL_005930.KS",
@@ -1266,41 +1266,41 @@
       "flag": "🇰🇷",
       "country": "한국",
       "sector": "반도체",
-      "mcapB": 881,
-      "change": 1.06
-    },
-    {
-      "id": "GL_MU",
-      "rank": 17,
-      "name": "Micron Technology",
-      "ticker": "MU",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "반도체",
-      "mcapB": 843.8,
-      "change": -1.83
+      "mcapB": 860.4,
+      "change": -2.98
     },
     {
       "id": "GL_V",
-      "rank": 18,
+      "rank": 17,
       "name": "Visa",
       "ticker": "V",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 833.5,
-      "change": -0.07
+      "mcapB": 833.1,
+      "change": -0.04
     },
     {
       "id": "GL_JPM",
-      "rank": 19,
+      "rank": 18,
       "name": "JPMorgan Chase",
       "ticker": "JPM",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 827,
-      "change": -0.03
+      "mcapB": 826.4,
+      "change": -0.07
+    },
+    {
+      "id": "GL_MU",
+      "rank": 19,
+      "name": "Micron Technology",
+      "ticker": "MU",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "반도체",
+      "mcapB": 805.4,
+      "change": -4.54
     },
     {
       "id": "GL_AMD",
@@ -1310,8 +1310,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "반도체",
-      "mcapB": 801.3,
-      "change": 0.63
+      "mcapB": 789.4,
+      "change": -1.48
     },
     {
       "id": "GL_XOM",
@@ -1321,8 +1321,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "에너지",
-      "mcapB": 658.4,
-      "change": 0.77
+      "mcapB": 664.3,
+      "change": 0.89
     },
     {
       "id": "GL_JNJ",
@@ -1332,52 +1332,52 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "헬스케어",
-      "mcapB": 623.8,
-      "change": 0.53
-    },
-    {
-      "id": "GL_000660.KS",
-      "rank": 23,
-      "name": "SK Hynix",
-      "ticker": "000660.KS",
-      "flag": "🇰🇷",
-      "country": "한국",
-      "sector": "반도체",
-      "mcapB": 616.8,
-      "change": 2.91
+      "mcapB": 625.4,
+      "change": 0.26
     },
     {
       "id": "GL_MA",
-      "rank": 24,
+      "rank": 23,
       "name": "Mastercard",
       "ticker": "MA",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 594.2,
-      "change": -0.51
+      "mcapB": 595.2,
+      "change": 0.17
     },
     {
-      "id": "GL_ASML",
-      "rank": 25,
-      "name": "ASML",
-      "ticker": "ASML",
-      "flag": "🇳🇱",
-      "country": "네덜란드",
+      "id": "GL_000660.KS",
+      "rank": 24,
+      "name": "SK Hynix",
+      "ticker": "000660.KS",
+      "flag": "🇰🇷",
+      "country": "한국",
       "sector": "반도체",
-      "mcapB": 540.4,
-      "change": 4.28
+      "mcapB": 591.2,
+      "change": -3.54
     },
     {
       "id": "GL_CSCO",
-      "rank": 26,
+      "rank": 25,
       "name": "Cisco",
       "ticker": "CSCO",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "IT·하드웨어",
-      "mcapB": 521.2,
-      "change": -0.77
+      "mcapB": 532,
+      "change": 2.08
+    },
+    {
+      "id": "GL_ASML",
+      "rank": 26,
+      "name": "ASML",
+      "ticker": "ASML",
+      "flag": "🇳🇱",
+      "country": "네덜란드",
+      "sector": "반도체",
+      "mcapB": 530.1,
+      "change": -1.91
     },
     {
       "id": "GL_ABBV",
@@ -1387,8 +1387,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "헬스케어",
-      "mcapB": 518.3,
-      "change": 0.2
+      "mcapB": 521.5,
+      "change": 0.62
     },
     {
       "id": "GL_PLTR",
@@ -1398,8 +1398,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "IT·소프트웨어",
-      "mcapB": 498.3,
-      "change": -0.64
+      "mcapB": 502.5,
+      "change": 0.83
     },
     {
       "id": "GL_COST",
@@ -1409,8 +1409,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "소비재·유통",
-      "mcapB": 467.3,
-      "change": 0.12
+      "mcapB": 469,
+      "change": 0.36
     },
     {
       "id": "GL_601939.SS",
@@ -1420,8 +1420,8 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "금융",
-      "mcapB": 459.1,
-      "change": -0.09
+      "mcapB": 460.7,
+      "change": -0.17
     },
     {
       "id": "GL_CVX",
@@ -1431,8 +1431,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "에너지",
-      "mcapB": 416,
-      "change": 1.66
+      "mcapB": 419.8,
+      "change": 0.9
     },
     {
       "id": "GL_PANW",
@@ -1442,107 +1442,107 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "IT·소프트웨어",
-      "mcapB": 410.6,
-      "change": -0.17
-    },
-    {
-      "id": "GL_KO",
-      "rank": 33,
-      "name": "Coca-Cola",
-      "ticker": "KO",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "소비재·유통",
-      "mcapB": 408.1,
-      "change": 0.84
-    },
-    {
-      "id": "GL_PG",
-      "rank": 34,
-      "name": "Procter & Gamble",
-      "ticker": "PG",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "소비재·유통",
-      "mcapB": 406.4,
-      "change": -0.65
-    },
-    {
-      "id": "GL_TCEHY",
-      "rank": 35,
-      "name": "Tencent",
-      "ticker": "TCEHY",
-      "flag": "🇨🇳",
-      "country": "중국",
-      "sector": "빅테크",
-      "mcapB": 405.9,
-      "change": -1.96
+      "mcapB": 416.8,
+      "change": 1.52
     },
     {
       "id": "GL_601288.SS",
-      "rank": 36,
+      "rank": 33,
       "name": "Agricultural Bank of China",
       "ticker": "601288.SS",
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "금융",
-      "mcapB": 401.2,
-      "change": 0.26
+      "mcapB": 409.3,
+      "change": 0.78
     },
     {
-      "id": "GL_688825.SS",
-      "rank": 37,
-      "name": "CXMT",
-      "ticker": "688825.SS",
+      "id": "GL_KO",
+      "rank": 34,
+      "name": "Coca-Cola",
+      "ticker": "KO",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "소비재·유통",
+      "mcapB": 407.4,
+      "change": -0.17
+    },
+    {
+      "id": "GL_PG",
+      "rank": 35,
+      "name": "Procter & Gamble",
+      "ticker": "PG",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "소비재·유통",
+      "mcapB": 406.3,
+      "change": -0.02
+    },
+    {
+      "id": "GL_TCEHY",
+      "rank": 36,
+      "name": "Tencent",
+      "ticker": "TCEHY",
       "flag": "🇨🇳",
       "country": "중국",
-      "sector": "반도체",
-      "mcapB": 392.3,
-      "change": 1.45
+      "sector": "빅테크",
+      "mcapB": 397,
+      "change": -2.18
     },
     {
       "id": "GL_RO.SW",
-      "rank": 38,
+      "rank": 37,
       "name": "Roche",
       "ticker": "RO.SW",
       "flag": "🇨🇭",
       "country": "스위스",
       "sector": "헬스케어",
-      "mcapB": 387.5,
-      "change": 0.53
+      "mcapB": 382.8,
+      "change": -0.9
     },
     {
-      "id": "GL_GE",
-      "rank": 39,
-      "name": "General Electric",
-      "ticker": "GE",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "산업재",
-      "mcapB": 371.2,
-      "change": -0.25
-    },
-    {
-      "id": "GL_ORCL",
-      "rank": 40,
-      "name": "Oracle",
-      "ticker": "ORCL",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "IT·소프트웨어",
-      "mcapB": 369.5,
-      "change": -1.94
+      "id": "GL_688825.SS",
+      "rank": 38,
+      "name": "CXMT",
+      "ticker": "688825.SS",
+      "flag": "🇨🇳",
+      "country": "중국",
+      "sector": "반도체",
+      "mcapB": 382.7,
+      "change": -1.83
     },
     {
       "id": "GL_1398.HK",
-      "rank": 41,
+      "rank": 39,
       "name": "ICBC",
       "ticker": "1398.HK",
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "금융",
-      "mcapB": 362.6,
-      "change": 0.31
+      "mcapB": 366.7,
+      "change": 0.69
+    },
+    {
+      "id": "GL_GE",
+      "rank": 40,
+      "name": "General Electric",
+      "ticker": "GE",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "산업재",
+      "mcapB": 366.3,
+      "change": -1.33
+    },
+    {
+      "id": "GL_ORCL",
+      "rank": 41,
+      "name": "Oracle",
+      "ticker": "ORCL",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "IT·소프트웨어",
+      "mcapB": 361.9,
+      "change": -2.08
     },
     {
       "id": "GL_MRK",
@@ -1552,8 +1552,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "헬스케어",
-      "mcapB": 340.7,
-      "change": -0.46
+      "mcapB": 340.4,
+      "change": -0.1
     },
     {
       "id": "GL_601988.SS",
@@ -1563,8 +1563,8 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "금융",
-      "mcapB": 333.2,
-      "change": -0.58
+      "mcapB": 338.1,
+      "change": 0.29
     },
     {
       "id": "GL_HD",
@@ -1574,8 +1574,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "소비재·유통",
-      "mcapB": 330.8,
-      "change": -0.26
+      "mcapB": 329.7,
+      "change": -0.36
     },
     {
       "id": "GL_BAC",
@@ -1585,8 +1585,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 325.9,
-      "change": -0.46
+      "mcapB": 325.6,
+      "change": -0.08
     },
     {
       "id": "GL_UNH",
@@ -1596,8 +1596,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "헬스케어",
-      "mcapB": 318.3,
-      "change": 1.39
+      "mcapB": 317.1,
+      "change": -0.38
     },
     {
       "id": "GL_INTC",
@@ -1607,8 +1607,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "반도체",
-      "mcapB": 310.6,
-      "change": 2.4
+      "mcapB": 305.6,
+      "change": -1.61
     },
     {
       "id": "GL_ANET",
@@ -1618,41 +1618,41 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "IT·하드웨어",
-      "mcapB": 296.5,
-      "change": 0.06
+      "mcapB": 294,
+      "change": -0.84
+    },
+    {
+      "id": "GL_600519.SS",
+      "rank": 49,
+      "name": "Kweichow Moutai",
+      "ticker": "600519.SS",
+      "flag": "🇨🇳",
+      "country": "중국",
+      "sector": "소비재·유통",
+      "mcapB": 290.3,
+      "change": 0.96
     },
     {
       "id": "GL_PM",
-      "rank": 49,
+      "rank": 50,
       "name": "Philip Morris International",
       "ticker": "PM",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "소비재·유통",
       "mcapB": 289.4,
-      "change": 0.72
+      "change": -0.02
     },
     {
       "id": "GL_NVS",
-      "rank": 50,
+      "rank": 51,
       "name": "Novartis",
       "ticker": "NVS",
       "flag": "🇨🇭",
       "country": "스위스",
       "sector": "헬스케어",
-      "mcapB": 286.9,
-      "change": -0.41
-    },
-    {
-      "id": "GL_600519.SS",
-      "rank": 51,
-      "name": "Kweichow Moutai",
-      "ticker": "600519.SS",
-      "flag": "🇨🇳",
-      "country": "중국",
-      "sector": "소비재·유통",
-      "mcapB": 286.1,
-      "change": -0.07
+      "mcapB": 285.3,
+      "change": -0.55
     },
     {
       "id": "GL_RTX",
@@ -1662,41 +1662,41 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "산업재",
-      "mcapB": 283.7,
-      "change": -0.53
-    },
-    {
-      "id": "GL_AZN",
-      "rank": 53,
-      "name": "AstraZeneca",
-      "ticker": "AZN",
-      "flag": "🇬🇧",
-      "country": "영국",
-      "sector": "헬스케어",
-      "mcapB": 276.3,
-      "change": -0.16
+      "mcapB": 282,
+      "change": -0.61
     },
     {
       "id": "GL_SHEL",
-      "rank": 54,
+      "rank": 53,
       "name": "Shell",
       "ticker": "SHEL",
       "flag": "🇬🇧",
       "country": "영국",
       "sector": "에너지",
-      "mcapB": 275.8,
-      "change": 0.48
+      "mcapB": 277.6,
+      "change": 0.74
     },
     {
-      "id": "GL_TXN",
+      "id": "GL_AZN",
+      "rank": 54,
+      "name": "AstraZeneca",
+      "ticker": "AZN",
+      "flag": "🇬🇧",
+      "country": "영국",
+      "sector": "헬스케어",
+      "mcapB": 274,
+      "change": -0.83
+    },
+    {
+      "id": "GL_CRWD",
       "rank": 55,
-      "name": "Texas Instruments",
-      "ticker": "TXN",
+      "name": "CrowdStrike",
+      "ticker": "CRWD",
       "flag": "🇺🇸",
       "country": "미국",
-      "sector": "반도체",
-      "mcapB": 269.7,
-      "change": 0.51
+      "sector": "IT·소프트웨어",
+      "mcapB": 271.2,
+      "change": 1.48
     },
     {
       "id": "GL_TMO",
@@ -1706,118 +1706,118 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "헬스케어",
-      "mcapB": 269.5,
-      "change": -0.14
-    },
-    {
-      "id": "GL_CAT",
-      "rank": 57,
-      "name": "Caterpillar",
-      "ticker": "CAT",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "산업재",
-      "mcapB": 268.3,
-      "change": -0.42
-    },
-    {
-      "id": "GL_CRWD",
-      "rank": 58,
-      "name": "CrowdStrike",
-      "ticker": "CRWD",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "IT·소프트웨어",
-      "mcapB": 267.2,
-      "change": -0.14
-    },
-    {
-      "id": "GL_HSBC",
-      "rank": 59,
-      "name": "HSBC",
-      "ticker": "HSBC",
-      "flag": "🇬🇧",
-      "country": "영국",
-      "sector": "금융",
-      "mcapB": 266.9,
-      "change": -0.24
+      "mcapB": 270.3,
+      "change": 0.33
     },
     {
       "id": "GL_IBM",
-      "rank": 60,
+      "rank": 57,
       "name": "IBM",
       "ticker": "IBM",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "IT·소프트웨어",
-      "mcapB": 266.3,
-      "change": -0.96
+      "mcapB": 268.9,
+      "change": 0.97
     },
     {
-      "id": "GL_NFLX",
-      "rank": 61,
-      "name": "Netflix",
-      "ticker": "NFLX",
+      "id": "GL_CAT",
+      "rank": 58,
+      "name": "Caterpillar",
+      "ticker": "CAT",
       "flag": "🇺🇸",
       "country": "미국",
-      "sector": "통신·미디어",
-      "mcapB": 265.3,
-      "change": -1.51
+      "sector": "산업재",
+      "mcapB": 267.2,
+      "change": -0.39
+    },
+    {
+      "id": "GL_TXN",
+      "rank": 59,
+      "name": "Texas Instruments",
+      "ticker": "TXN",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "반도체",
+      "mcapB": 266.8,
+      "change": -1.08
+    },
+    {
+      "id": "GL_HSBC",
+      "rank": 60,
+      "name": "HSBC",
+      "ticker": "HSBC",
+      "flag": "🇬🇧",
+      "country": "영국",
+      "sector": "금융",
+      "mcapB": 265.4,
+      "change": -0.59
     },
     {
       "id": "GL_MS",
-      "rank": 62,
+      "rank": 61,
       "name": "Morgan Stanley",
       "ticker": "MS",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 262.5,
-      "change": -0.42
+      "mcapB": 260.7,
+      "change": -0.69
     },
     {
-      "id": "GL_OR.PA",
-      "rank": 63,
-      "name": "L'Oréal",
-      "ticker": "OR.PA",
-      "flag": "🇫🇷",
-      "country": "프랑스",
-      "sector": "소비재·유통",
-      "mcapB": 259.7,
-      "change": 0.09
-    },
-    {
-      "id": "GL_NESN.SW",
-      "rank": 64,
-      "name": "Nestlé",
-      "ticker": "NESN.SW",
-      "flag": "🇨🇭",
-      "country": "스위스",
-      "sector": "소비재·유통",
-      "mcapB": 259.1,
-      "change": 0.39
+      "id": "GL_NFLX",
+      "rank": 62,
+      "name": "Netflix",
+      "ticker": "NFLX",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "통신·미디어",
+      "mcapB": 258.8,
+      "change": -2.43
     },
     {
       "id": "GL_TM",
-      "rank": 65,
+      "rank": 63,
       "name": "Toyota",
       "ticker": "TM",
       "flag": "🇯🇵",
       "country": "일본",
       "sector": "자동차",
-      "mcapB": 257,
-      "change": -1.06
+      "mcapB": 258,
+      "change": 0.36
     },
     {
       "id": "GL_AMGN",
-      "rank": 66,
+      "rank": 64,
       "name": "Amgen",
       "ticker": "AMGN",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "헬스케어",
+      "mcapB": 257.8,
+      "change": 0.37
+    },
+    {
+      "id": "GL_NESN.SW",
+      "rank": 65,
+      "name": "Nestlé",
+      "ticker": "NESN.SW",
+      "flag": "🇨🇭",
+      "country": "스위스",
+      "sector": "소비재·유통",
       "mcapB": 256.8,
-      "change": -0.34
+      "change": -0.59
+    },
+    {
+      "id": "GL_OR.PA",
+      "rank": 66,
+      "name": "L'Oréal",
+      "ticker": "OR.PA",
+      "flag": "🇫🇷",
+      "country": "프랑스",
+      "sector": "소비재·유통",
+      "mcapB": 255.9,
+      "change": -1.08
     },
     {
       "id": "GL_RY",
@@ -1827,19 +1827,19 @@
       "flag": "🇨🇦",
       "country": "캐나다",
       "sector": "금융",
-      "mcapB": 251.6,
-      "change": -0.21
+      "mcapB": 252.2,
+      "change": 0.25
     },
     {
-      "id": "GL_AMAT",
+      "id": "GL_SAP",
       "rank": 68,
-      "name": "Applied Materials",
-      "ticker": "AMAT",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "반도체",
-      "mcapB": 239.3,
-      "change": 2.17
+      "name": "SAP",
+      "ticker": "SAP",
+      "flag": "🇩🇪",
+      "country": "독일",
+      "sector": "IT·소프트웨어",
+      "mcapB": 238.3,
+      "change": 0.83
     },
     {
       "id": "GL_WFC",
@@ -1849,19 +1849,19 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 239,
-      "change": -0.29
+      "mcapB": 238.1,
+      "change": -0.35
     },
     {
-      "id": "GL_SAP",
+      "id": "GL_LIN",
       "rank": 70,
-      "name": "SAP",
-      "ticker": "SAP",
-      "flag": "🇩🇪",
-      "country": "독일",
-      "sector": "IT·소프트웨어",
-      "mcapB": 236.4,
-      "change": -0.11
+      "name": "Linde",
+      "ticker": "LIN",
+      "flag": "🇬🇧",
+      "country": "영국",
+      "sector": "소재",
+      "mcapB": 235,
+      "change": 0.33
     },
     {
       "id": "GL_GS",
@@ -1871,30 +1871,30 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 235.8,
-      "change": -0.22
+      "mcapB": 234.7,
+      "change": -0.46
     },
     {
-      "id": "GL_LIN",
+      "id": "GL_AMAT",
       "rank": 72,
-      "name": "Linde",
-      "ticker": "LIN",
-      "flag": "🇬🇧",
-      "country": "영국",
-      "sector": "소재",
-      "mcapB": 234.3,
-      "change": 0.4
-    },
-    {
-      "id": "GL_LRCX",
-      "rank": 73,
-      "name": "Lam Research",
-      "ticker": "LRCX",
+      "name": "Applied Materials",
+      "ticker": "AMAT",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "반도체",
-      "mcapB": 232.3,
-      "change": 3.84
+      "mcapB": 234.6,
+      "change": -1.96
+    },
+    {
+      "id": "GL_0857.HK",
+      "rank": 73,
+      "name": "PetroChina",
+      "ticker": "0857.HK",
+      "flag": "🇨🇳",
+      "country": "중국",
+      "sector": "에너지",
+      "mcapB": 233,
+      "change": 1.17
     },
     {
       "id": "GL_DIS",
@@ -1904,30 +1904,30 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "통신·미디어",
-      "mcapB": 231.1,
-      "change": -0.71
-    },
-    {
-      "id": "GL_0857.HK",
-      "rank": 75,
-      "name": "PetroChina",
-      "ticker": "0857.HK",
-      "flag": "🇨🇳",
-      "country": "중국",
-      "sector": "에너지",
-      "mcapB": 229.5,
-      "change": -0.2
+      "mcapB": 231.4,
+      "change": 0.15
     },
     {
       "id": "GL_SHOP",
-      "rank": 76,
+      "rank": 75,
       "name": "Shopify",
       "ticker": "SHOP",
       "flag": "🇨🇦",
       "country": "캐나다",
       "sector": "IT·소프트웨어",
-      "mcapB": 225.2,
-      "change": -2.73
+      "mcapB": 228.1,
+      "change": 1.26
+    },
+    {
+      "id": "GL_LRCX",
+      "rank": 76,
+      "name": "Lam Research",
+      "ticker": "LRCX",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "반도체",
+      "mcapB": 226.4,
+      "change": -2.53
     },
     {
       "id": "GL_DELL",
@@ -1937,8 +1937,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "IT·하드웨어",
-      "mcapB": 223,
-      "change": -3.27
+      "mcapB": 222.7,
+      "change": -0.13
     },
     {
       "id": "GL_0941.HK",
@@ -1948,8 +1948,8 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "통신·미디어",
-      "mcapB": 220.6,
-      "change": 0.57
+      "mcapB": 222.4,
+      "change": 1.26
     },
     {
       "id": "GL_SIE.DE",
@@ -1959,8 +1959,8 @@
       "flag": "🇩🇪",
       "country": "독일",
       "sector": "산업재",
-      "mcapB": 216,
-      "change": 0.51
+      "mcapB": 214.9,
+      "change": -0.13
     },
     {
       "id": "GL_GEV",
@@ -1970,8 +1970,8 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "산업재",
-      "mcapB": 216,
-      "change": 0.29
+      "mcapB": 214.2,
+      "change": -0.83
     },
     {
       "id": "GL_MUFG",
@@ -1981,8 +1981,8 @@
       "flag": "🇯🇵",
       "country": "일본",
       "sector": "금융",
-      "mcapB": 213.5,
-      "change": -0.26
+      "mcapB": 213.6,
+      "change": 0.05
     },
     {
       "id": "GL_VZ",
@@ -1992,19 +1992,19 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "통신·미디어",
-      "mcapB": 212.7,
-      "change": 0.08
+      "mcapB": 213.2,
+      "change": 0.23
     },
     {
-      "id": "GL_BABA",
+      "id": "GL_GILD",
       "rank": 83,
-      "name": "Alibaba",
-      "ticker": "BABA",
-      "flag": "🇨🇳",
-      "country": "중국",
-      "sector": "빅테크",
-      "mcapB": 207.3,
-      "change": -2.38
+      "name": "Gilead Sciences",
+      "ticker": "GILD",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "헬스케어",
+      "mcapB": 205.8,
+      "change": 0.18
     },
     {
       "id": "GL_AXP",
@@ -2014,74 +2014,74 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 205.8,
-      "change": 0.07
-    },
-    {
-      "id": "GL_GILD",
-      "rank": 85,
-      "name": "Gilead Sciences",
-      "ticker": "GILD",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "헬스케어",
-      "mcapB": 205.4,
-      "change": 1.39
+      "mcapB": 205.1,
+      "change": -0.33
     },
     {
       "id": "GL_MCD",
-      "rank": 86,
+      "rank": 85,
       "name": "McDonald",
       "ticker": "MCD",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "소비재·유통",
-      "mcapB": 203.1,
-      "change": 0.27
+      "mcapB": 204.8,
+      "change": 0.81
     },
     {
-      "id": "GL_ARM",
-      "rank": 87,
-      "name": "Arm Holdings",
-      "ticker": "ARM",
-      "flag": "🇬🇧",
-      "country": "영국",
-      "sector": "반도체",
-      "mcapB": 200.2,
-      "change": 1.26
+      "id": "GL_BABA",
+      "rank": 86,
+      "name": "Alibaba",
+      "ticker": "BABA",
+      "flag": "🇨🇳",
+      "country": "중국",
+      "sector": "빅테크",
+      "mcapB": 203.3,
+      "change": -1.9
     },
     {
       "id": "GL_ITX.MC",
-      "rank": 88,
+      "rank": 87,
       "name": "Inditex",
       "ticker": "ITX.MC",
       "flag": "🇪🇸",
       "country": "스페인",
       "sector": "소비재·유통",
-      "mcapB": 198.8,
-      "change": 0.2
+      "mcapB": 198,
+      "change": 0.17
     },
     {
       "id": "GL_MC.PA",
-      "rank": 89,
+      "rank": 88,
       "name": "LVMH",
       "ticker": "MC.PA",
       "flag": "🇫🇷",
       "country": "프랑스",
       "sector": "소비재·유통",
-      "mcapB": 196.6,
-      "change": 0.62
+      "mcapB": 194.2,
+      "change": -0.85
     },
     {
       "id": "GL_APH",
-      "rank": 90,
+      "rank": 89,
       "name": "Amphenol",
       "ticker": "APH",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "IT·하드웨어",
-      "mcapB": 195.1,
-      "change": 0.68
+      "mcapB": 193.5,
+      "change": -0.78
+    },
+    {
+      "id": "GL_PEP",
+      "rank": 90,
+      "name": "Pepsico",
+      "ticker": "PEP",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "소비재·유통",
+      "mcapB": 193.3,
+      "change": 0.36
     },
     {
       "id": "GL_WELL",
@@ -2091,63 +2091,63 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "부동산",
-      "mcapB": 194.6,
-      "change": -0.57
-    },
-    {
-      "id": "GL_BHP",
-      "rank": 92,
-      "name": "BHP Group",
-      "ticker": "BHP",
-      "flag": "🇦🇺",
-      "country": "호주",
-      "sector": "소재",
-      "mcapB": 193.9,
-      "change": 0.09
+      "mcapB": 193,
+      "change": -0.84
     },
     {
       "id": "GL_ALV.DE",
-      "rank": 93,
+      "rank": 92,
       "name": "Allianz SE",
       "ticker": "ALV.DE",
       "flag": "🇩🇪",
       "country": "독일",
       "sector": "금융",
-      "mcapB": 193.5,
-      "change": 0.7
+      "mcapB": 192.5,
+      "change": -0.1
     },
     {
-      "id": "GL_PEP",
+      "id": "GL_ARM",
+      "rank": 93,
+      "name": "Arm Holdings",
+      "ticker": "ARM",
+      "flag": "🇬🇧",
+      "country": "영국",
+      "sector": "반도체",
+      "mcapB": 192.4,
+      "change": -3.92
+    },
+    {
+      "id": "GL_BHP",
       "rank": 94,
-      "name": "Pepsico",
-      "ticker": "PEP",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "소비재·유통",
-      "mcapB": 192.6,
-      "change": -0.42
-    },
-    {
-      "id": "GL_ABT",
-      "rank": 95,
-      "name": "Abbott Laboratories",
-      "ticker": "ABT",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "헬스케어",
-      "mcapB": 186.2,
-      "change": -0.47
+      "name": "BHP Group",
+      "ticker": "BHP",
+      "flag": "🇦🇺",
+      "country": "호주",
+      "sector": "소재",
+      "mcapB": 191.9,
+      "change": -1.05
     },
     {
       "id": "GL_TTE",
-      "rank": 96,
+      "rank": 95,
       "name": "TotalEnergies",
       "ticker": "TTE",
       "flag": "🇫🇷",
       "country": "프랑스",
       "sector": "기타",
-      "mcapB": 185.8,
-      "change": 0.37
+      "mcapB": 187.6,
+      "change": 1.06
+    },
+    {
+      "id": "GL_ABT",
+      "rank": 96,
+      "name": "Abbott Laboratories",
+      "ticker": "ABT",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "헬스케어",
+      "mcapB": 185.3,
+      "change": -0.5
     },
     {
       "id": "GL_C",
@@ -2157,41 +2157,41 @@
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "금융",
-      "mcapB": 185.5,
-      "change": -0.15
-    },
-    {
-      "id": "GL_KLAC",
-      "rank": 98,
-      "name": "KLA",
-      "ticker": "KLAC",
-      "flag": "🇺🇸",
-      "country": "미국",
-      "sector": "반도체",
-      "mcapB": 184.7,
-      "change": 2.28
+      "mcapB": 184.9,
+      "change": -0.33
     },
     {
       "id": "GL_IHC.AE",
-      "rank": 99,
+      "rank": 98,
       "name": "International Holding Company",
       "ticker": "IHC.AE",
       "flag": "🇦🇪",
       "country": "UAE",
       "sector": "산업재",
-      "mcapB": 184,
+      "mcapB": 184.1,
       "change": null
     },
     {
       "id": "GL_TMUS",
-      "rank": 100,
+      "rank": 99,
       "name": "T-Mobile US",
       "ticker": "TMUS",
       "flag": "🇺🇸",
       "country": "미국",
       "sector": "통신·미디어",
-      "mcapB": 181.4,
-      "change": -0.95
+      "mcapB": 181.8,
+      "change": 0.2
+    },
+    {
+      "id": "GL_KLAC",
+      "rank": 100,
+      "name": "KLA",
+      "ticker": "KLAC",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "sector": "반도체",
+      "mcapB": 181.7,
+      "change": -1.64
     }
   ]
 }
