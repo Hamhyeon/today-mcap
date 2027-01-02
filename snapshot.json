@@ -1,7 +1,7 @@
 {
-  "dateKey": "2027-01-01",
+  "dateKey": "2027-01-02",
   "source": "remote",
-  "usdToKrw": 1330.31,
+  "usdToKrw": 1326.8,
   "indices": {
     "kr": [
       {
@@ -1193,8 +1193,19 @@
       "change": -0.29
     },
     {
-      "id": "GL_TSM",
+      "id": "GL_2222.SR",
       "rank": 10,
+      "name": "Saudi Aramco",
+      "ticker": "2222.SR",
+      "flag": "🇸🇦",
+      "country": "사우디",
+      "sector": "에너지",
+      "mcapB": 1760.8,
+      "change": 0.61
+    },
+    {
+      "id": "GL_TSM",
+      "rank": 11,
       "name": "TSMC",
       "ticker": "TSM",
       "flag": "🇹🇼",
@@ -1202,17 +1213,6 @@
       "sector": "반도체",
       "mcapB": 1758.7,
       "change": -0.67
-    },
-    {
-      "id": "GL_2222.SR",
-      "rank": 11,
-      "name": "Saudi Aramco",
-      "ticker": "2222.SR",
-      "flag": "🇸🇦",
-      "country": "사우디",
-      "sector": "에너지",
-      "mcapB": 1704.4,
-      "change": 0.61
     },
     {
       "id": "GL_TSLA",
@@ -1266,7 +1266,7 @@
       "flag": "🇰🇷",
       "country": "한국",
       "sector": "반도체",
-      "mcapB": 862,
+      "mcapB": 864.3,
       "change": -2.76
     },
     {
@@ -1343,7 +1343,7 @@
       "flag": "🇰🇷",
       "country": "한국",
       "sector": "반도체",
-      "mcapB": 595.8,
+      "mcapB": 597.4,
       "change": -2.85
     },
     {
@@ -1424,8 +1424,19 @@
       "change": -1.52
     },
     {
-      "id": "GL_PANW",
+      "id": "GL_601288.SS",
       "rank": 31,
+      "name": "Agricultural Bank of China",
+      "ticker": "601288.SS",
+      "flag": "🇨🇳",
+      "country": "중국",
+      "sector": "금융",
+      "mcapB": 429.3,
+      "change": -2.15
+    },
+    {
+      "id": "GL_PANW",
+      "rank": 32,
       "name": "Palo Alto Networks",
       "ticker": "PANW",
       "flag": "🇺🇸",
@@ -1436,7 +1447,7 @@
     },
     {
       "id": "GL_CVX",
-      "rank": 32,
+      "rank": 33,
       "name": "Chevron",
       "ticker": "CVX",
       "flag": "🇺🇸",
@@ -1446,17 +1457,6 @@
       "change": 1.29
     },
     {
-      "id": "GL_601288.SS",
-      "rank": 33,
-      "name": "Agricultural Bank of China",
-      "ticker": "601288.SS",
-      "flag": "🇨🇳",
-      "country": "중국",
-      "sector": "금융",
-      "mcapB": 406,
-      "change": -2.15
-    },
-    {
       "id": "GL_TCEHY",
       "rank": 34,
       "name": "Tencent",
@@ -1464,8 +1464,8 @@
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "빅테크",
-      "mcapB": 402.8,
-      "change": 0.18
+      "mcapB": 402.4,
+      "change": 0.09
     },
     {
       "id": "GL_KO",
@@ -1501,26 +1501,26 @@
       "change": 1.25
     },
     {
-      "id": "GL_RO.SW",
-      "rank": 38,
-      "name": "Roche",
-      "ticker": "RO.SW",
-      "flag": "🇨🇭",
-      "country": "스위스",
-      "sector": "헬스케어",
-      "mcapB": 380.2,
-      "change": 0
-    },
-    {
       "id": "GL_1398.HK",
-      "rank": 39,
+      "rank": 38,
       "name": "ICBC",
       "ticker": "1398.HK",
       "flag": "🇨🇳",
       "country": "중국",
       "sector": "금융",
-      "mcapB": 371.3,
+      "mcapB": 382.2,
       "change": 0.68
+    },
+    {
+      "id": "GL_RO.SW",
+      "rank": 39,
+      "name": "Roche",
+      "ticker": "RO.SW",
+      "flag": "🇨🇭",
+      "country": "스위스",
+      "sector": "헬스케어",
+      "mcapB": 380,
+      "change": 0
     },
     {
       "id": "GL_GE",
@@ -1684,7 +1684,7 @@
       "flag": "🇬🇧",
       "country": "영국",
       "sector": "에너지",
-      "mcapB": 277.5,
+      "mcapB": 277.4,
       "change": 0.47
     },
     {
@@ -1783,7 +1783,7 @@
       "flag": "🇨🇭",
       "country": "스위스",
       "sector": "소비재·유통",
-      "mcapB": 255.9,
+      "mcapB": 255.8,
       "change": 0.37
     },
     {
@@ -1798,8 +1798,19 @@
       "change": -0.55
     },
     {
-      "id": "GL_AMGN",
+      "id": "GL_OR.PA",
       "rank": 65,
+      "name": "L'Oréal",
+      "ticker": "OR.PA",
+      "flag": "🇫🇷",
+      "country": "프랑스",
+      "sector": "소비재·유통",
+      "mcapB": 254.6,
+      "change": -0.22
+    },
+    {
+      "id": "GL_AMGN",
+      "rank": 66,
       "name": "Amgen",
       "ticker": "AMGN",
       "flag": "🇺🇸",
@@ -1807,17 +1818,6 @@
       "sector": "헬스케어",
       "mcapB": 254.4,
       "change": -0.54
-    },
-    {
-      "id": "GL_OR.PA",
-      "rank": 66,
-      "name": "L'Oréal",
-      "ticker": "OR.PA",
-      "flag": "🇫🇷",
-      "country": "프랑스",
-      "sector": "소비재·유통",
-      "mcapB": 254.3,
-      "change": -0.22
     },
     {
       "id": "GL_RY",
@@ -1959,7 +1959,7 @@
       "flag": "🇩🇪",
       "country": "독일",
       "sector": "산업재",
-      "mcapB": 214.8,
+      "mcapB": 215,
       "change": 0.79
     },
     {
@@ -2047,7 +2047,7 @@
       "flag": "🇪🇸",
       "country": "스페인",
       "sector": "소비재·유통",
-      "mcapB": 195,
+      "mcapB": 195.2,
       "change": -0.5
     },
     {
@@ -2069,7 +2069,7 @@
       "flag": "🇩🇪",
       "country": "독일",
       "sector": "금융",
-      "mcapB": 191.2,
+      "mcapB": 191.5,
       "change": 0.19
     },
     {
@@ -2091,7 +2091,7 @@
       "flag": "🇫🇷",
       "country": "프랑스",
       "sector": "소비재·유통",
-      "mcapB": 190,
+      "mcapB": 190.2,
       "change": -0.89
     },
     {
@@ -2179,7 +2179,7 @@
       "flag": "🇹🇼",
       "country": "대만",
       "sector": "반도체",
-      "mcapB": 180.4,
+      "mcapB": 180.6,
       "change": 0.54
     },
     {
